@@ -1,5 +1,7 @@
 module.exports = function renderPage({icon,escape,navigation,pages,page,position,contents,description,intro,article}) {
   const {group,id,title,label}=page
+  const repo = 'https://github.com/sohamorbit/voloweb-credentials'
+  const guide = repo + '/blob/main/docs/' + (id === 'index' ? 'README' : id) + '.md'
   const feature = `<section class="banner" aria-label="Quick start">
 <div><h2>Set up your portal</h2><p>Choose your hosting method and create the first administrator.</p>
 <a class="primary" href="install.html">Install on cPanel ${icon('ArrowRight',17)}</a></div>
@@ -27,7 +29,10 @@ module.exports = function renderPage({icon,escape,navigation,pages,page,position
 <button class="menu icon" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">${icon('Menu',22)}</button>
 <a class="brand" href="index.html"><span class="wordmark"><img src="assets/voloweb.webp" width="150" height="33" alt="VoloWeb"><img class="night-letters" src="assets/wordmark-dark.png" width="150" height="33" alt="" aria-hidden="true"></span><span>Docs</span></a>
 <button class="search" aria-label="Search documentation">${icon('Search',18)}<span>Search documentation</span><kbd>Ctrl K</kbd></button>
-<div class="top-actions"><a href="https://voloweb.io/">VoloWeb.io ${icon('ArrowUpRight',16)}</a><button class="icon theme" aria-label="Toggle dark mode">${icon('Moon',20)}${icon('Sun',20)}</button></div>
+<div class="top-actions">
+<a class="company" href="https://voloweb.io/">VoloWeb.io ${icon('ArrowUpRight',15)}</a>
+<a class="github" href="${repo}" aria-label="VoloWeb Credentials on GitHub">${icon('Github',18)}<span>GitHub</span></a>
+<button class="icon theme" aria-label="Toggle dark mode">${icon('Moon',20)}${icon('Sun',20)}</button></div>
 </div></header>
 <div class="layout">
 <div class="shade" hidden></div>
@@ -36,7 +41,9 @@ module.exports = function renderPage({icon,escape,navigation,pages,page,position
 <div class="crumb"><a href="index.html" aria-label="Documentation home">${icon('House',16)}</a>${icon('ChevronRight',14)}<span>${escape(group)}</span>${icon('ChevronRight',14)}<b>${escape(label)}</b></div>
 <article><h1>${escape(title)}</h1><div class="intro">${intro}</div>${id==='index'?feature:''}${article}</article>
 <div class="pager">${pager(-1)}${pager(1)}</div>
-<footer>VoloWeb Credentials · Guides v0.4.3<a href="#main">Back to top ${icon('ArrowUp',15)}</a></footer>
+<footer><span>VoloWeb Credentials · v0.4.3</span>
+<a href="${guide}">Read on GitHub ${icon('ArrowUpRight',15)}</a>
+<a href="#main">Back to top ${icon('ArrowUp',15)}</a></footer>
 </main>
 <aside><div class="toc-title">${icon('List',17)}On this page</div><div class="toc">${toc}</div>
 <div class="extra"><button class="print">${icon('Printer',16)}Print this guide</button>

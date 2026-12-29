@@ -37,7 +37,7 @@ header{position:sticky;top:0;height:var(--top);background:var(--bg);z-index:10;b
 .search{justify-self:center;max-width:440px;width:85%;min-height:41px;gap:11px;border-radius:10px;text-align:left;border:1px solid var(--line);background:var(--surface);padding:7px 10px 7px 14px;font-size:14px;color:var(--muted)}
 .search:hover{border-color:var(--hint)}
 kbd{font:600 12px/1.5 Jakarta,sans-serif;border:1px solid var(--line);border-radius:5px;padding:2px 7px;background:var(--bg);margin-left:auto}
-.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:22px}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px}
 .top-actions a{font-size:14px;font-weight:600;gap:5px}
 .icon{justify-content:center;width:40px;height:40px;border-radius:9px}
 .icon:hover{background:var(--hover)}
@@ -145,7 +145,8 @@ dialog[open]{animation:arrive .17s ease-out}
 #viewer.large img{max-width:none;max-height:none;cursor:zoom-out}
 @media(max-width:1260px){
   :root{--left:245px;--pad:32px}
-  .layout,.top{grid-template-columns:var(--left) minmax(0,1fr) 204px}
+  .layout{grid-template-columns:var(--left) minmax(0,1fr) 204px}
+  .top{grid-template-columns:var(--left) minmax(0,1fr) 235px}
   nav{padding-inline:12px}
   .brand{padding-left:20px;gap:5px}
   .brand>span:last-child{padding-left:10px}
@@ -165,7 +166,9 @@ dialog[open]{animation:arrive .17s ease-out}
   .menu{display:flex}
   .brand{padding:0}
   .search{width:36%;margin-left:auto}
-  .top-actions a{display:none}
+  .top-actions{gap:4px}
+  .top-actions .company,.github span{display:none}
+  .top-actions .github{width:36px;height:40px;justify-content:center}
   nav{display:none;position:fixed;z-index:8;background:var(--bg);left:0;top:var(--top);width:min(310px,89vw);padding:21px 16px 65px}
   nav a{min-height:42px}
   .drawer nav{display:block;animation:arrive .17s ease-out}
@@ -220,6 +223,7 @@ dialog[open]{animation:arrive .17s ease-out}
 }
 @media(max-width:370px){
   :root{--pad:15px}
+  .brand>span:last-child{display:none}
   .banner img{width:38%;right:-2%}
   .banner>div{width:66%}
   .shortcuts a>svg{display:none}

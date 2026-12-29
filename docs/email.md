@@ -1,4 +1,4 @@
-[← Handbook](README.md)
+[← Handbook](README.md) · [Read on VoloWeb](https://voloweb.io/docs/email/)
 
 # Set up email delivery
 

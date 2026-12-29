@@ -35,6 +35,8 @@ const navigation = {
     ['development','Developer guide','CodeXml','Build from source']
   ]
 }
+const website = 'https://voloweb.io/docs/'
+const guidePath = id => id === 'index' ? '' : id + '/'
 const pages = Object.entries(navigation).flatMap(([group,entries]) =>
   entries.map(([id,label,glyph,title])=>({group,id,label,glyph,title})))
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -72,9 +74,10 @@ function githubGuide(page, source) {
   const body = source.replace('[GUIDES]', directory)
     .replace(/\]\(([\w-]+)\.html(?=[)#])/g, ']($1.md')
     .replace(/\]\(([\w-]+\.png)\)/g, '](assets/screens/$1)')
-  const home = page.id === 'index' ? '' : '[← Handbook](README.md)\n\n'
+  const home = page.id === 'index' ? '' : '[← Handbook](README.md) · '
+  const online = '[Read on VoloWeb](' + website + guidePath(page.id) + ')'
   const name = page.id === 'index' ? 'README' : page.id
-  fs.writeFileSync('docs/' + name + '.md', home + '# ' + page.title + '\n\n' + body)
+  fs.writeFileSync('docs/' + name + '.md', home + online + '\n\n# ' + page.title + '\n\n' + body)
 }
 
 function figure(_,file,alt){
@@ -108,3 +111,40 @@ for (const [position, page] of pages.entries()) {
 }
 fs.writeFileSync('docs/assets/search-index.js','window.guides='+JSON.stringify(index)+';\n')
 console.log(pages.length+' pages, '+index.length+' search entries')
+
+// Keep the offline handbook portable and publish clean URLs under /docs/.
+if (process.argv.includes('--website')) {
+  const output = 'dist/docs'
+  const prefix = new URL(website).pathname
+  const routes = new Map(pages.map(({id}) => [id + '.html', prefix + guidePath(id)]))
+  function pagePath(link) {
+    const [file, anchor] = link.split('#')
+    if (!routes.has(file)) throw Error('Unknown guide: ' + file)
+    return routes.get(file) + (anchor ? '#' + anchor : '')
+  }
+  if (fs.existsSync(output) && fs.readdirSync(output).length) {
+    throw Error('Build into an empty dist/docs folder.')
+  }
+  fs.mkdirSync(output, {recursive:true})
+  fs.cpSync('docs/assets', output + '/assets', {recursive:true})
+  const urls = []
+  for (const {id} of pages) {
+    const url = website + guidePath(id)
+    const dir = output + '/' + guidePath(id)
+    fs.mkdirSync(dir, {recursive:true})
+    const html = fs.readFileSync('docs/' + id + '.html', 'utf8')
+      .replace(/href="([\w-]+\.html(?:#[^"]+)?)"/g, (_, link) => 'href="' + pagePath(link) + '"')
+      .replace(/(src|href)="assets\//g, '$1="' + prefix + 'assets/')
+      .replace('</head>', `\n<link rel="canonical" href="${url}">\n<meta property="og:url" content="${url}">\n</head>`)
+    fs.writeFileSync(dir + 'index.html', html)
+    urls.push('  <url><loc>' + escape(url) + '</loc></url>')
+  }
+  const search = index.map(entry => ({...entry, url: pagePath(entry.url)}))
+  fs.writeFileSync(output + '/assets/search-index.js', 'window.guides=' + JSON.stringify(search) + ';\n')
+  fs.writeFileSync(output + '/sitemap.xml', [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls,
+    '</urlset>', ''
+  ].join('\n'))
+}

@@ -24,7 +24,8 @@
 
 <p align="center">
   <a href="https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.3/Credentials-Community-v0.4.3-Installer.zip"><strong>Download installer</strong></a>
-  &nbsp; · &nbsp; <a href="docs/README.md">Read the handbook</a>
+  &nbsp; · &nbsp; <a href="https://voloweb.io/docs/">Online documentation</a>
+  &nbsp; · &nbsp; <a href="docs/README.md">GitHub handbook</a>
   &nbsp; · &nbsp; <a href="#features-and-screenshots">View screenshots</a>
   &nbsp; · &nbsp; <a href="https://github.com/sohamorbit/voloweb-credentials/issues">Get help</a>
 </p>
@@ -165,4 +166,4 @@ Built with Laravel, Blade, Tailwind CSS and Alpine.js. Dompdf renders certificat
 
 VoloWeb Credentials Community is available under the [MIT License](LICENSE). See [third-party notices](THIRD-PARTY.md) for the licenses of bundled libraries, fonts and icons.
 
-<p align="center"><a href="https://voloweb.io/"><strong>voloweb.io</strong></a> &nbsp; · &nbsp; <a href="docs/README.md">Documentation</a> &nbsp; · &nbsp; <a href="https://github.com/sohamorbit/voloweb-credentials/releases">Releases</a></p>
+<p align="center"><a href="https://voloweb.io/"><strong>voloweb.io</strong></a> &nbsp; · &nbsp; <a href="https://voloweb.io/docs/">Documentation</a> &nbsp; · &nbsp; <a href="https://github.com/sohamorbit/voloweb-credentials/releases">Releases</a></p>

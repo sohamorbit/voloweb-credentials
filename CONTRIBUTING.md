@@ -47,7 +47,7 @@ Edit the Markdown files in `tools/guides/`. Keep navigation and the rendering co
 node tools/build-docs.cjs
 ```
 
-Store screenshots from a clean, fictional organization in `docs/assets/screens/`. Use the PNG filename as the Markdown image target and an explanatory caption as the alt text. Never capture keys, invite URLs, signatures or real employee records. Open `docs/index.html` locally to check the results. Include the rebuilt HTML pages, GitHub Markdown guides and search index with each change. A static host needs only the contents of the docs folder.
+Store screenshots from a clean, fictional organization in `docs/assets/screens/`. Use the PNG filename as the Markdown image target and an explanatory caption as the alt text. Never capture keys, invite URLs, signatures or real employee records. Open `docs/index.html` locally to check the results. Include the rebuilt HTML pages, GitHub Markdown guides and search index with each change. For the [VoloWeb documentation website](https://voloweb.io/docs/), start with an empty `dist/docs/` and run `node tools/build-docs.cjs --website`. Deploy the resulting `docs/` directory under the web root. This build uses directory URLs, includes `docs/sitemap.xml` and leaves the main website sitemap alone.
 
 ## Project layout
 
