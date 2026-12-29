@@ -1,0 +1,17 @@
+{
+    "preset": "psr12",
+    "exclude": [
+        "bootstrap/cache",
+        "public/build",
+        "storage",
+        "resources/offer-stamp/vendor"
+    ],
+    "rules": {
+        "array_indentation": true,
+        "trim_array_spaces": true,
+        "no_whitespace_before_comma_in_array": true,
+        "whitespace_after_comma_in_array": true,
+        "no_superfluous_phpdoc_tags": true,
+        "no_empty_comment": true
+    }
+}

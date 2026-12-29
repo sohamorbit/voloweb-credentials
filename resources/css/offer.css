@@ -1,0 +1,103 @@
+.offer-wrap {
+    width: 100%;
+    max-width: 995px;
+    margin: auto;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.46;
+}
+.offer-wrap.stack,
+.offer-wrap .stack {
+    gap: 12px;
+}
+.offer-wrap .fields {
+    gap: 12px 23px;
+}
+.offer-wrap .panel {
+    padding: 17px 20px;
+    border-radius: 13px;
+}
+.offer-wrap h1 {
+    font-size: 24px;
+}
+.offer-wrap h2 {
+    font-size: 16px;
+}
+.offer-wrap .btn {
+    min-height: 36px;
+    padding: 7px 13px;
+}
+.offer-wrap .offer-edit form {
+    margin-top: 14px;
+}
+.offer-wrap .offer-edit summary {
+    color: var(--accent);
+    font-weight: 700;
+}
+.offer-wrap .check {
+    font-size: 13px;
+}
+.offer-wrap .offer-summary strong {
+    display: block;
+    margin-bottom: 2px;
+}
+.offer-wrap .offer-confirm {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.offer-senders {
+    font-size: 12px;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    color: var(--sub);
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+.offer-wrap .line {
+    padding: 9px 0;
+}
+.offer-wrap .line small {
+    max-width: 100%;
+}
+.offer-senders .offer-channel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+.offer-senders .offer-channel small {
+    display: block;
+    margin-top: 2px;
+}
+.offer-senders strong {
+    color: var(--ink);
+}
+.offer-wrap button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+@media (max-width: 660px) {
+    .offer-senders .offer-channel {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+    }
+    .offer-wrap .panel {
+        padding: 15px;
+    }
+    .offer-wrap .btn {
+        min-height: 42px;
+    }
+    .offer-wrap .offer-confirm > div,
+    .offer-wrap .offer-confirm button {
+        width: 100%;
+    }
+    .offer-wrap .fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

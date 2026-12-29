@@ -1,0 +1,339 @@
+.workspace .vw-board .heading {
+    margin-bottom: 14px;
+}
+.workspace .work .vw-board .panel {
+    border: none;
+    padding: var(--inset);
+    border-radius: var(--radius);
+}
+.workspace .work .vw-summary > p {
+    margin-top: 1px;
+    font-size: 13px;
+}
+.vw-stats,
+.vw-cards {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 16px;
+}
+.vw-stats a {
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    border: var(--panel-edge);
+    padding: 13px 15px 12px;
+    min-height: 106px;
+    border-radius: 12px;
+    gap: 5px;
+}
+.vw-stats a:hover {
+    border-color: var(--mark);
+    background: var(--halo);
+    text-decoration: none;
+}
+.vw-stats a .row {
+    font-size: 13px;
+    font-weight: 550;
+    gap: 8px;
+}
+.vw-stats svg {
+    width: 17px;
+    height: 17px;
+    color: var(--sub);
+    stroke-width: 1.65;
+}
+.vw-stat-line strong {
+    font-size: 20px;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+.vw-captions {
+    margin-top: auto;
+    display: flex;
+    gap: 4px 12px;
+    flex-wrap: wrap;
+}
+.vw-captions small {
+    color: var(--accent);
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+.vw-captions small:before {
+    content: '';
+    background: currentColor;
+    border-radius: 50%;
+    width: 6px;
+    height: 6px;
+}
+.vw-captions .vw-green {
+    color: var(--good);
+}
+.vw-captions .vw-red {
+    color: var(--bad);
+}
+.vw-captions .vw-amber {
+    color: #905700;
+}
+.dark .vw-captions .vw-amber {
+    color: #ffcb84;
+}
+.vw-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.vw-plot {
+    --series: var(--accent);
+    --plot-height: clamp(230px, 32vh, 360px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.vw-plot.vw-issues {
+    --series: #129e86;
+}
+.dark .vw-plot.vw-issues {
+    --series: #4bdebb;
+}
+.vw-plot > .between {
+    min-height: 33px;
+    gap: 7px;
+}
+.vw-plot .row {
+    gap: 6px;
+}
+.workspace .work .vw-plot select {
+    min-height: 28px;
+    padding: 3px 6px;
+    font-size: 12px;
+    color: var(--sub);
+    background-color: var(--card);
+    font-weight: 550;
+}
+.vw-graph {
+    position: relative;
+    height: var(--plot-height);
+    margin-top: auto;
+}
+.vw-graph svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1;
+    display: block;
+    overflow: visible;
+}
+.vw-graph text {
+    fill: var(--sub);
+    font:
+        500 12px Jakarta,
+        system-ui,
+        sans-serif;
+    letter-spacing: 0;
+}
+.vw-empty,
+.vw-tip {
+    position: absolute;
+    font-size: 12px;
+    font-weight: 550;
+    pointer-events: none;
+    line-height: 1.55;
+}
+.vw-empty {
+    left: 50%;
+    top: 44%;
+    width: fit-content;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    color: var(--sub);
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: var(--card);
+    max-width: 85%;
+}
+.vw-tip {
+    background: var(--ink);
+    color: var(--card);
+    padding: 5px 10px;
+    z-index: 1;
+    border-radius: 6px;
+}
+.vw-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+}
+.vw-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: var(--panel-edge);
+    color: var(--sub);
+    font-size: 12px;
+    padding: 3px 11px;
+    border-radius: 32px;
+}
+.vw-legend span:before {
+    content: '';
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--series);
+}
+.vw-legend strong {
+    margin-left: 3px;
+}
+.vw-options {
+    position: relative;
+}
+.vw-options summary {
+    list-style: none;
+    width: 25px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    color: var(--sub);
+    border-radius: 5px;
+}
+.vw-options summary span {
+    height: 16px;
+    width: 5px;
+    background: radial-gradient(circle, currentColor 1.2px, transparent 1.45px) 0 0/5px 5px;
+}
+.vw-options summary:hover,
+.vw-options[open] summary {
+    background: var(--lift);
+}
+.vw-options > div {
+    position: absolute;
+    right: 0;
+    top: 33px;
+    min-width: 145px;
+    z-index: 3;
+    padding: 5px;
+    border: var(--panel-edge);
+    border-radius: 9px;
+    background: var(--card);
+    box-shadow: 0 6px 18px #14102b14;
+}
+.vw-options button {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    text-align: left;
+    border-radius: 5px;
+    font-size: 13px;
+}
+.vw-options button:hover {
+    background: var(--lift);
+}
+.vw-options button[aria-pressed='true'] {
+    background: var(--halo);
+    color: var(--accent);
+}
+.vw-data {
+    overflow: auto;
+    height: var(--plot-height, 260px);
+}
+.vw-data table {
+    width: 100%;
+    font-size: 13px;
+}
+.vw-data :is(td, th) {
+    text-align: right;
+    padding: 7px 9px;
+    border-bottom: var(--panel-edge);
+}
+.vw-data :is(td, th):first-child {
+    text-align: left;
+}
+.vw-data th {
+    position: sticky;
+    top: 0;
+    background: var(--lift);
+}
+@media (min-width: 1001px) and (max-width: 1190px), (min-width: 761px) and (max-width: 900px) {
+    .vw-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 760px) {
+    .vw-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+    .vw-stats a {
+        padding: 10px;
+        min-height: 100px;
+    }
+    .vw-stats a .row {
+        gap: 6px;
+        font-size: 12px;
+    }
+    .vw-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .vw-plot {
+        --plot-height: 207px;
+        gap: 12px;
+    }
+    .workspace .work .vw-board .panel {
+        padding: 15px;
+    }
+    .vw-captions {
+        gap: 2px 7px;
+    }
+}
+@media (max-width: 400px) {
+    .vw-stats a .row svg {
+        display: none;
+    }
+    .vw-stats a {
+        padding: 9px;
+    }
+    .vw-stat-line strong {
+        font-size: 18px;
+    }
+    .workspace .work .vw-board .heading .btn {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+    .vw-plot > .between .row {
+        margin-left: auto;
+    }
+}
+
+.vw-stat-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+.workspace .vw-stat-line .vw-review {
+    position: static;
+}
+.workspace .vw-expanded {
+    width: min(1200px, 94vw);
+    margin: auto;
+    overflow: auto;
+}
+.workspace .vw-expanded .vw-plot {
+    --plot-height: min(55vh, 570px);
+}
+.workspace .vw-expanded .vw-plot > .between {
+    padding-right: 36px;
+}
+.workspace .vw-expanded > .icon {
+    position: absolute;
+    right: 12px;
+    top: 20px;
+    font-size: 24px;
+}
+@media (max-width: 760px) {
+    .workspace .vw-expanded > .icon {
+        top: 13px;
+        right: 8px;
+    }
+}

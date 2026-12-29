@@ -1,0 +1,247 @@
+.com {
+    max-width: 1320px;
+    margin: auto;
+    --edge: 1px solid var(--line);
+}
+.com h1 {
+    font-size: 27px;
+}
+.com .heading {
+    margin: 0 0 20px;
+}
+.com .headline {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.mailTabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    border-bottom: var(--edge);
+    margin: 0 0 22px;
+    padding-bottom: 12px;
+}
+.mailTabs a {
+    color: var(--sub);
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    font-size: 13px;
+    padding: 6px 9px;
+    border-radius: 7px;
+}
+.mailTabs a[aria-current],
+.mailTabs a:hover {
+    background: var(--soft);
+    color: var(--accent);
+    text-decoration: none;
+}
+.com .summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+.com .summary a {
+    padding: 18px 20px;
+}
+.com .summary strong {
+    display: block;
+    font-size: 27px;
+    letter-spacing: -1px;
+}
+.com .summary small {
+    font-size: 13px;
+}
+.mailGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 30%);
+    gap: 20px;
+    align-items: start;
+}
+.com .tiny {
+    font-size: 12px;
+    color: var(--sub);
+}
+.com input,
+.com select {
+    min-width: 0;
+}
+.com label {
+    min-width: 0;
+}
+.com .pill {
+    background: var(--lift);
+    color: var(--sub);
+    font-size: 12px;
+    font-weight: 650;
+    padding: 4px 10px;
+    border-radius: 8px;
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+}
+.com .pill:is(.Sent, .Delivered, .Connected) {
+    color: var(--good);
+    background: color-mix(in srgb, var(--good) 10%, var(--card));
+}
+.com .pill:is(.Bounced, .Failed) {
+    color: var(--bad);
+    background: color-mix(in srgb, var(--bad) 9%, var(--card));
+}
+.com .pill:is(.Queued, .Scheduled) {
+    color: var(--accent);
+    background: var(--soft);
+}
+.com .line {
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+.com .line > div {
+    min-width: 0;
+}
+.com .keybox {
+    max-height: 245px;
+    overflow: auto;
+}
+.com .inbox {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+}
+.com .inbox:hover strong {
+    color: var(--accent);
+}
+.com .panel {
+    padding: 21px;
+}
+.com .note {
+    margin: 0;
+    max-width: none;
+}
+.com details > summary {
+    font-weight: 700;
+    color: var(--accent);
+    cursor: pointer;
+}
+.com details[open] > summary {
+    margin-bottom: 14px;
+}
+.com .toolset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 7px;
+    border-bottom: var(--edge);
+}
+.com .editor {
+    min-height: 225px;
+    padding: 15px;
+    font-size: 15px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+}
+.com .editor ul,
+.com .editor ol {
+    list-style: revert;
+    padding-left: 24px;
+}
+.com .editor p {
+    color: var(--ink);
+}
+.com .fieldbox {
+    border: var(--edge);
+    border-radius: 9px;
+}
+.com .row.wraprow {
+    flex-wrap: wrap;
+}
+.com .row.wraprow > * {
+    max-width: 100%;
+}
+.com .panel .note {
+    font-size: 13px;
+}
+.com .navlist {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.com .navlist a {
+    padding: 9px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.com .event {
+    font-size: 13px;
+}
+.com .smallgrid {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.com .bar {
+    background: var(--halo);
+    border-radius: 10px;
+    padding: 15px;
+}
+.com .mt {
+    margin-top: 14px;
+}
+.com a.btn {
+    max-width: 100%;
+}
+.com iframe {
+    border: var(--edge);
+    border-radius: 12px;
+    background: white;
+    width: 100%;
+    height: 620px;
+}
+@media (max-width: 1120px) {
+    .mailGrid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 750px) {
+    .com .summary {
+        grid-template-columns: 1fr 1fr;
+    }
+    .com .panel,
+    .com .summary a {
+        padding: 15px;
+    }
+    .com .mailTabs {
+        gap: 3px;
+    }
+    .com .mailTabs a {
+        font-size: 12px;
+        padding: 7px;
+    }
+    .com .inbox {
+        grid-template-columns: 1fr;
+    }
+    .com .fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .com .heading {
+        gap: 15px;
+    }
+    .com .row.wraprow > select {
+        width: 100%;
+    }
+    .com h1 {
+        font-size: 24px;
+    }
+    .com .inbox .pill {
+        justify-self: start;
+    }
+    .com iframe {
+        height: 510px;
+    }
+}

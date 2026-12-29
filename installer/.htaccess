@@ -1,0 +1,16 @@
+DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^voloweb-approve\.txt(?:/|$) - [F,NC,L]
+    RewriteRule ^(?:setup-key|portal-location|setup-package|setup-engine|setup-page)\.php(?:/|$) - [F,NC,L]
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+    RewriteRule \.(?:zip|bak|sql|log|env|ini|tmp)$ - [F,NC,L]
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+<FilesMatch "^(?:voloweb-approve\.txt|(?:setup-key|portal-location|setup-package|setup-engine|setup-page)\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>

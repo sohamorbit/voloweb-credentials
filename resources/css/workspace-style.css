@@ -1,0 +1,492 @@
+body.workspace {
+    --rail: 240px;
+    --tools: 48px;
+    --nav: #161127;
+    --navText: #ded8ee;
+    --navSelected: color-mix(in srgb, var(--brand) 30%, #211933);
+    --mark: color-mix(in srgb, var(--brand) 54%, white);
+    --inset: 24px;
+    --radius: 14px;
+    --gap: 16px;
+    --railpad: 8px;
+    --panel-edge: 1px solid var(--line);
+    padding-right: var(--tools);
+    font:
+        500 14px/1.5 Jakarta,
+        system-ui,
+        sans-serif;
+    letter-spacing: -0.012em;
+    min-height: 100dvh;
+}
+html:not(.dark) .workspace {
+    --bg: #f5f5f8;
+    --ink: #201d2d;
+    --line: #e5e4eb;
+    --sub: #636174;
+    --lift: #f3f3f7;
+    --halo: color-mix(in srgb, var(--brand) 5%, white);
+    --soft: color-mix(in srgb, var(--brand) 10%, white);
+}
+.workspace .work {
+    max-width: none;
+    padding: 18px var(--inset) 50px;
+    min-width: 0;
+}
+.workspace #vw-menu {
+    background: var(--nav);
+    color: var(--navText);
+    border: none;
+    z-index: 12;
+}
+.workspace .dimmer {
+    z-index: 11;
+}
+.workspace .railbrand {
+    padding: 0 18px;
+    min-height: 58px;
+}
+.vw-wordmark img {
+    width: 143px;
+    height: 34px;
+    object-fit: contain;
+    object-position: left center;
+}
+.workspace .railbrand button {
+    color: white;
+}
+#vw-menu nav {
+    padding: 2px var(--railpad) 8px;
+    scrollbar-color: #4d435e transparent;
+    overscroll-behavior: contain;
+}
+#vw-menu :is(a:not(.vw-wordmark), summary, .vw-foot button) {
+    position: relative;
+    color: var(--navText);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    font-size: 13.5px;
+    min-height: 36px;
+    margin-bottom: 4px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    line-height: 1.4;
+    text-decoration: none;
+    list-style: none;
+    width: 100%;
+}
+#vw-menu summary::-webkit-details-marker,
+.vw-options summary::-webkit-details-marker {
+    display: none;
+}
+#vw-menu svg {
+    width: 17px;
+    height: 17px;
+    stroke-width: 1.65;
+}
+#vw-menu nav details a {
+    padding-left: 37px;
+    font-size: 13px;
+    min-height: 35px;
+}
+#vw-menu nav details a svg {
+    width: 15px;
+    height: 15px;
+    opacity: 0.88;
+}
+#vw-menu summary svg:last-child {
+    margin-left: auto;
+    width: 14px;
+    transition: transform 0.16s;
+}
+#vw-menu details[open] summary svg:last-child {
+    transform: rotate(90deg);
+}
+#vw-menu :is(a:not(.vw-wordmark), summary, .vw-foot button):hover,
+.workspace .railbrand button:hover {
+    background: #ffffff12;
+    color: white;
+}
+#vw-menu a[aria-current='page']:not(.vw-wordmark) {
+    color: #fff;
+    background: var(--navSelected);
+    box-shadow: inset 0 0 0 1px #d6bfff22;
+    font-weight: 650;
+}
+#vw-menu a[aria-current]:before {
+    position: absolute;
+    content: '';
+    height: 21px;
+    width: 3px;
+    top: calc(50% - 10.5px);
+    left: 0;
+    border-radius: 0 3px 3px 0;
+    background: var(--mark);
+}
+#vw-menu a[aria-current] svg {
+    color: #d6c3ff;
+}
+#vw-menu :focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 0;
+}
+.vw-foot {
+    margin: 0 var(--railpad);
+    padding: 8px 0 3px;
+    border-top: 1px solid #ffffff26;
+}
+.vw-rail {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: var(--tools);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-direction: column;
+    padding: 10px 0 14px;
+    border-left: var(--panel-edge);
+    background: var(--card);
+    z-index: 5;
+}
+.vw-rail .icon {
+    width: 35px;
+    min-height: 35px;
+    color: var(--ink);
+}
+.vw-rail .icon:hover,
+.vw-rail .avatar:hover {
+    background: var(--soft);
+    text-decoration: none;
+    color: var(--accent);
+}
+.vw-rail .avatar {
+    width: 31px;
+    height: 31px;
+    font-size: 14px;
+}
+.vw-rail svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.7;
+}
+.vw-dots {
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle, currentColor 1.5px, transparent 1.7px) 0 0/6px 6px;
+}
+.workspace .vw-mobile {
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 7px 12px;
+    background: var(--card);
+    border-bottom: var(--panel-edge);
+}
+.vw-mobile .brand {
+    margin-right: auto;
+}
+.vw-mobile .brand img {
+    width: 128px;
+}
+.workspace dialog {
+    border: var(--panel-edge);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 12px;
+    box-shadow: 0 12px 42px #100b2a33;
+    padding: 0;
+    max-height: 85dvh;
+    overscroll-behavior: contain;
+    max-width: calc(100% - 24px);
+}
+.workspace dialog::backdrop {
+    background: #110c225e;
+}
+.workspace dialog[open] {
+    animation: vw-enter 0.16s ease-out;
+}
+@keyframes vw-enter {
+    from {
+        opacity: 0.3;
+        transform: translateY(-6px);
+    }
+}
+#vw-apps {
+    width: 390px;
+    margin: 12px 56px 12px auto;
+    padding: 16px;
+}
+.vw-user {
+    padding: 12px 0 15px;
+    border-bottom: var(--panel-edge);
+    margin-bottom: 10px;
+}
+.vw-user svg {
+    margin-left: auto;
+}
+.vw-shortcuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+.vw-shortcuts a {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: 550;
+    font-size: 13px;
+    gap: 7px;
+    color: var(--ink);
+    border-radius: 8px;
+    text-align: center;
+}
+.vw-shortcuts a:hover,
+.vw-results a:hover,
+.vw-results a:focus-visible {
+    background: var(--halo);
+    text-decoration: none;
+    color: var(--accent);
+}
+.vw-shortcuts svg {
+    color: var(--accent);
+    width: 21px;
+    height: 21px;
+}
+#vw-find {
+    width: min(1280px, 90vw);
+    margin: 6.5vh auto auto;
+    border-radius: 9px;
+}
+.vw-query,
+.vw-keys {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+}
+.vw-keys {
+    background: var(--lift);
+    color: var(--sub);
+    font-size: 12px;
+    padding-block: 10px;
+}
+.vw-keys kbd {
+    background: var(--card);
+    border-radius: 4px;
+    padding: 1px 5px;
+    border: var(--panel-edge);
+}
+#vw-find .vw-query :is(select, input) {
+    width: auto;
+    max-width: 40%;
+    border: none;
+    background: var(--card);
+    padding: 4px;
+    min-height: 36px;
+    box-shadow: none;
+}
+#vw-find .vw-query input[name] {
+    flex: 1;
+    max-width: 100%;
+    width: 0;
+    border-left: var(--panel-edge);
+    border-radius: 0;
+    padding-left: 14px;
+}
+#vw-find .vw-query :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+.vw-results {
+    max-height: 56dvh;
+    overflow: auto;
+}
+.vw-results :is(a, p) {
+    display: block;
+    padding: 9px 18px;
+    font-weight: 550;
+    border-top: var(--panel-edge);
+}
+.vw-results a:first-child {
+    background: var(--halo);
+}
+.workspace .work h1,
+.workspace .work .com h1,
+.workspace .work .offer-wrap h1 {
+    font-size: 20px;
+    line-height: 1.36;
+    letter-spacing: -0.026em;
+    font-weight: 670;
+}
+.workspace .work h2,
+.workspace .work .com h2 {
+    font-size: 16px;
+    font-weight: 660;
+    letter-spacing: -0.016em;
+}
+.workspace .work h3 {
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    font-weight: 670;
+}
+.workspace .work strong {
+    font-weight: 650;
+}
+.workspace .work p {
+    font-size: 13px;
+    line-height: 1.55;
+}
+.workspace .work small {
+    font-size: 12px;
+    line-height: 1.5;
+}
+.workspace .work .heading {
+    margin: 0 0 17px;
+    gap: 12px;
+    min-height: 30px;
+}
+.workspace .work .heading p {
+    margin: 3px 0 0;
+}
+.workspace .work .stack > .heading {
+    margin: 0;
+}
+.workspace .work .panel {
+    padding: 20px;
+    border: var(--panel-edge);
+    border-radius: 12px;
+    box-shadow: none;
+    min-width: 0;
+}
+.workspace .work :is(.stack, .fields, .split, .gallery) {
+    gap: var(--gap);
+}
+.workspace .work .line {
+    padding: 12px 0;
+}
+.workspace .work .line > .row,
+.workspace .work .between > div,
+.workspace .work .row > span {
+    min-width: 0;
+}
+.workspace .work .note {
+    margin: 0 0 16px;
+    padding: 10px 15px;
+    max-width: none;
+    border-radius: 8px;
+    font-size: 13px;
+}
+.workspace .work .stack > .note {
+    margin: 0;
+}
+.workspace .work .btn {
+    font-weight: 600;
+    padding: 7px 13px;
+    gap: 7px;
+    min-height: 34px;
+    line-height: 1.4;
+    border-radius: 7px;
+    box-shadow: none;
+    font-size: 13px;
+    max-width: 100%;
+}
+.workspace .work .btn svg,
+.workspace .work .quiet svg {
+    width: 15px;
+    height: 15px;
+}
+.workspace .work a:not(.btn) {
+    font-weight: 580;
+}
+.workspace .work .tag,
+.workspace .work .pill {
+    border-radius: 6px;
+    font-weight: 600;
+    padding: 3px 9px;
+    font-size: 12px;
+}
+.workspace .work label {
+    font-weight: 600;
+}
+.workspace .work input:not([type='checkbox'], [type='hidden'], [type='radio'], [type='range']),
+.workspace .work textarea,
+.workspace .work select {
+    border: 1px solid var(--line);
+    padding: 7px 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 500;
+    min-height: 36px;
+    background-color: var(--lift);
+    border-radius: 7px;
+    max-width: 100%;
+}
+.workspace .work textarea {
+    min-height: 72px;
+}
+.workspace .work :is(input:not([type='checkbox']), textarea, select):focus {
+    background-color: var(--card);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--soft);
+}
+.workspace .work .check {
+    line-height: 1.5;
+    gap: 8px;
+    font-size: 13px;
+}
+.workspace .work .check input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--accent);
+}
+.workspace .work .empty {
+    min-height: 96px;
+}
+.workspace .work .empty svg {
+    color: var(--accent);
+}
+.workspace .work .steps {
+    gap: 12px 20px;
+    margin-bottom: 16px;
+    border-bottom: var(--panel-edge);
+}
+.workspace .step {
+    padding: 7px 0 12px;
+    border-bottom: 3px solid transparent;
+    font-size: 13px;
+}
+.workspace .step[aria-current] {
+    border-color: currentColor;
+}
+.workspace .step b {
+    width: 23px;
+    height: 23px;
+}
+.workspace .work .gallery .panel {
+    padding: 14px;
+}
+.workspace .work .artboard {
+    min-height: 150px;
+}
+.workspace .work .directory {
+    grid-template-columns: minmax(245px, 0.75fr) minmax(0, 1.5fr);
+    gap: 0;
+    align-items: stretch;
+}
+.workspace .work .directory > .panel:first-child {
+    border-radius: 10px 0 0 10px;
+}
+.workspace .work .directory > .panel:nth-child(2) {
+    border-radius: 0 10px 10px 0;
+    border-left: none;
+}
+.workspace .work .directory > .panel:only-child {
+    grid-column: 1/-1;
+    border-radius: 10px;
+}
+.workspace .work .directory .btn:not(.primary) {
+    min-height: 30px;
+    padding: 4px 10px;
+}
