@@ -16,10 +16,10 @@ import sys
 import time
 from urllib.parse import urlencode
 
-VERSION = "0.4.2"
+VERSION = "0.4.3"
 ARCHIVE = f"Credentials-Community-v{VERSION}-Installer.zip"
 DOWNLOAD = f"https://github.com/sohamorbit/voloweb-credentials/releases/download/v{VERSION}/{ARCHIVE}"
-DIGEST = "4f01e91da956cfef2707989ed4b3db8d3aaf1c47773184fec1463f04c74706e0"
+DIGEST = "2dd4c62218304ccb8e48ad8838ad42040b5ebfa76265c642b09e2bcde820f3c8"
 STATE = Path("/var/lib/voloweb-credentials-setup")
 SITE = Path("/srv/voloweb-credentials")
 WEB = SITE / "public_html"

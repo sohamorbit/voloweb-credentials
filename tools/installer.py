@@ -14,7 +14,7 @@ root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 parser = argparse.ArgumentParser()
 parser.add_argument(
-    "--out", type=Path, default=Path("dist/Credentials-Community-v0.4.2-Installer.zip")
+    "--out", type=Path, default=Path("dist/Credentials-Community-v0.4.3-Installer.zip")
 )
 parser.add_argument(
     "--vendor", type=Path, help="Optional offline clean production-only dependency tree"
