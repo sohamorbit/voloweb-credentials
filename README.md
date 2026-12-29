@@ -23,6 +23,10 @@
 </p>
 
 <p align="center">
+  <a href="https://demo.myvoloweb.com/"><img src="docs/assets/live-demo.svg" alt="Open the live certificate verification demo" width="174" height="42"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.3/Credentials-Community-v0.4.3-Installer.zip"><strong>Download installer</strong></a>
   &nbsp; · &nbsp; <a href="https://voloweb.io/docs/">Online documentation</a>
   &nbsp; · &nbsp; <a href="docs/README.md">GitHub handbook</a>

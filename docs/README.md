@@ -4,6 +4,8 @@
 
 Generate certificates, verify them with QR codes and manage private HR documents. Select the guide that matches your hosting.
 
+[![Open the live certificate verification demo](assets/live-demo.svg)](https://demo.myvoloweb.com/)
+
 ## Choose your setup
 
 | Where you host | Start here |
