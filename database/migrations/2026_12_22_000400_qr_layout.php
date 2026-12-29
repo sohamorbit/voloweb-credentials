@@ -11,7 +11,7 @@ return new class () extends Migration {
         DB::transaction(function () {
             $design = Designs::founder();
             $previous = DB::table('certificate_templates')->where('name', $design['name'])->where('background', Designs::LEGACY_ART)->lockForUpdate()->first();
-            // Existing customized designs and all archived certificates remain intact.
+            // skip custom designs and archived certificates
             if (! $previous) {
                 return;
             }
@@ -38,6 +38,6 @@ return new class () extends Migration {
 
     public function down(): void
     {
-        // Keep saved designs in use. Restore the paired backup to revert artwork.
+        // restore artwork from the matching backup
     }
 };

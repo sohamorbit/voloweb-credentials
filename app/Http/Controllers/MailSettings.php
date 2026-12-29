@@ -19,7 +19,7 @@ final class MailSettings
 {
     private const ZEPTO_HOST = 'smtp.zeptomail.in';
 
-    // Only credentials already saved for this exact host may be reused.
+    // reuse saved credentials only for this host
     private function zeptoLogin(string $key): ?array
     {
         $login = Transport::account($key);

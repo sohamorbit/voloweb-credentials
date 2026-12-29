@@ -28,7 +28,7 @@ final class OfferMail
         return $sender;
     }
 
-    /** Read-only preflight. Never open an SMTP connection when staff view an offer. */
+    // check settings without connecting to SMTP
     public static function readiness(): array
     {
         $result = [];
@@ -43,7 +43,7 @@ final class OfferMail
                 $issue = 'Configure the SMTP account.';
             } else {
                 try {
-                    // Keep the global switch separate so both outstanding steps are visible.
+                    // check sender and live mode separately
                     Postbox::ready($s, true);
                     if (! $s->tested) {
                         $issue = 'Select “Send test to my inbox” for this sender.';

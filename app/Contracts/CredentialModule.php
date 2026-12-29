@@ -6,7 +6,7 @@ use App\Models\User;
 
 interface CredentialModule
 {
-    /** Metadata is supplied by the reviewed application release. */
+    // release metadata
     public function info(): array;
 
     public function allowed(User $user): bool;
@@ -15,6 +15,6 @@ interface CredentialModule
 
     public function install(): void;
 
-    /** Register relative URLs inside the authenticated, guarded group. */
+    // relative routes inside the protected group
     public function routes(): void;
 }

@@ -212,7 +212,7 @@ final class Signing
         } catch (HttpExceptionInterface $expected) {
             throw $expected;
         } catch (\Throwable $error) {
-            // Never log the request, bound SQL values, signature, token, email or PDF.
+            // log incident metadata only
             $incident = strtoupper(bin2hex(random_bytes(5)));
             logger()->error('Offer submission interrupted', [
                 'reference' => $incident,
@@ -231,7 +231,7 @@ final class Signing
             return view('hr.sign', ['step' => 'declined']);
         }
         session()->put('offer.receipt', true);
-        // Copies were committed with the signature. Cron recovers work after an interrupted request.
+        // cron retries pending copies
         app()->terminating(function () use ($id) {
             try {
                 OfferMail::work($id);

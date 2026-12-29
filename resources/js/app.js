@@ -239,7 +239,7 @@ window.addEventListener('pageshow', () =>
 );
 if ($('#wizard')) import('./wizard.js');
 if ($('#designer')) import('./designer.js');
-// All unsaved brand previews stay in this browser.
+// local brand preview
 const studio = document.querySelector('[data-studio]');
 if (studio) {
     const form = studio.closest('form');

@@ -261,7 +261,7 @@ class Office
             if (isset($new[$key])) {
                 $new[$key] = Portal::image($new[$key]);
             } elseif ($request->boolean('remove_'.$key)) {
-                // Previous documents retain their original asset paths.
+                // keep assets used by issued documents
                 $new[$key] = null;
             } else {
                 unset($new[$key]);

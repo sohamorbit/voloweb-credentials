@@ -10,8 +10,7 @@ final class ModuleCatalog
     /** @var array<string, CredentialModule>|null */
     private ?array $items = null;
 
-    // Only local, developer-installed application classes can register modules.
-    // Request values never become a path, include target or class name.
+    // register local classes only
     public function all(): array
     {
         if ($this->items !== null) {

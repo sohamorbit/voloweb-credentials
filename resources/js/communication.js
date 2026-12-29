@@ -11,7 +11,7 @@
         sig = el('signature'),
         doc = el('document_id');
     function fill(text) {
-        // Only server-sanitized formatting is admitted. Treat unknown markup as plain text.
+        // show unknown markup as plain text
         const safe = text.replace(/<\/?(?:strong|b|em|i|u|ol|ul|li|br|div|p|s|blockquote)>/gi, '');
         if (safe.includes('<')) editor.textContent = text;
         else editor.innerHTML = text.replace(/\r?\n/g, '<br>');

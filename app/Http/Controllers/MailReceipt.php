@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
-// Optional server-to-server route for a trusted delivery provider or adaptor.
+// delivery webhook
 final class MailReceipt
 {
     public function __invoke(Request $request)

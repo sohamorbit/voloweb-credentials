@@ -35,7 +35,7 @@ final class Offers
         $q = DB::table('hr_offers as o')->join('hr_documents as d', 'd.id', '=', 'o.id')->where('o.id', $id)->where('d.kind', 'Offer')
             ->select('o.*', 'd.person_id', 'd.reference', 'd.path', 'd.digest', 'd.state', 'd.day');
         $o = $q->when($lock, fn ($q) => $q->lockForUpdate())->firstOrFail();
-        // PDO may return integer columns as strings on shared hosts.
+        // normalize numeric strings from PDO
         foreach (['id', 'person_id', 'version', 'generation', 'attempts', 'approver'] as $key) {
             if (isset($o->$key)) {
                 $o->$key = (int) $o->$key;
@@ -212,8 +212,7 @@ final class Offers
             return $bytes;
         }
 
-        // MySQL drivers on shared hosts can return incomplete large TEXT fields.
-        // Read the existing authenticated envelope intact, without rewriting a signed row.
+        // read in chunks to avoid truncated MySQL TEXT fields
         $stage = 'record';
         try {
             $query = fn () => DB::table('hr_offer_signatures')->useWritePdo()->where('offer', $o->id);
@@ -232,7 +231,7 @@ final class Offers
             $length = (int) $record->byte_count;
             $stage = 'read';
             $envelope = '';
-            // The Laravel encrypted value is ASCII. SQL substr positions begin at 1.
+            // SQL offsets start at 1
             for ($offset = 0; $offset < $length; $offset += 61440) {
                 $size = min(61440, $length - $offset);
                 $row = $query()->where('digest', $record->digest)
@@ -315,7 +314,7 @@ final class Offers
             'consent' => Crypt::encrypt($receipt),
             'signed_at' => $now,
         ]);
-        // Verify the real stored copy before committing acceptance or queuing either email.
+        // verify the stored PDF before acceptance
         self::bytes($o, true);
         DB::table('hr_people')->where('id', $o->person_id)->whereIn('phase', ['Candidate', 'Offer Accepted'])->update(['phase' => 'Offer Accepted', 'revision' => DB::raw('revision+1'), 'updated_at' => now()]);
         self::state($o, 'Signed', null, 'SHA-256 '.$hash);

@@ -110,7 +110,7 @@ final class OfferAdmin
                 } elseif ($action === 'retry') {
                     $validated = $request->validate(['party' => 'required|in:issuer,candidate']);
                     abort_unless($o->state === 'Signed', 409);
-                    // Never use a retry attempt until the signed document is readable.
+                    // verify the PDF before counting a retry
                     Offers::bytes($o, true);
                     $retry = DB::table('hr_offer_copies')->where(['offer' => $id, 'party' => $validated['party']])->whereIn('state', ['Check provider', 'Failed'])->where('attempts', '<', 3)->update(['state' => 'Queued', 'updated_at' => now('UTC')]);
                     if (! $retry) {

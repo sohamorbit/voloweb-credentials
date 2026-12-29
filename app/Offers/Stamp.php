@@ -45,13 +45,12 @@ final class Stamp
         return $paths;
     }
 
-    // Import the exact approved PDF. Never rebuild its contents from editable profile fields.
+    // stamp the original approved PDF
     public static function sign(string $pdf, array $box, CandidateSignature $signature, string $date): string
     {
         require_once resource_path('offer-stamp/vendor/setasign/fpdf/fpdf.php');
         require_once resource_path('offer-stamp/vendor/setasign/fpdi/src/autoload.php');
-        // Feed only a fresh, GD-encoded PNG into the local PDF parser. No URL wrappers,
-        // public files, absolute server paths or writable temp directory are required.
+        // embed the re-encoded PNG from memory
         $out = new class ('P', 'pt') extends Fpdi {
             public ?string $mark = null;
 

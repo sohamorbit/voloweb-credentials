@@ -7,8 +7,7 @@ use Illuminate\Session\Middleware\StartSession;
 
 final class PortalSession extends StartSession
 {
-    // Laravel redirects failed forms to the last visited page. A logo or script
-    // requested after that page must never replace it in the session history.
+    // ignore asset URLs for form redirects
     protected function storeCurrentUrl(Request $request, $session)
     {
         if ($request->is('brand/*', 'sign/pad.js', 'admin/workspace-ui.js', 'admin/communication/editor.js')

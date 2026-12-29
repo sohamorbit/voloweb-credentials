@@ -46,8 +46,7 @@ final class Modules
                     return;
                 }
                 if ($enable) {
-                    // DDL may commit implicitly in MySQL. Keep the module inaccessible
-                    // until setup, validation and the audit entry have all succeeded.
+                    // MySQL DDL can auto-commit, so enable the module last
                     DB::table('settings')->updateOrInsert($setting, ['value' => '0']);
                     $module->install();
                     if (! $module->installed()) {
@@ -62,7 +61,7 @@ final class Modules
         } catch (LockTimeoutException $e) {
             return redirect('/admin/modules')->withErrors(['module' => 'Another administrator is updating this module. Refresh the page in a moment.']);
         } catch (QueryException $e) {
-            // Never surface SQL, connection details or record values in the UI.
+            // hide database errors
             logger()->warning('Module setup database error', ['module' => $key, 'sqlstate' => $e->getCode()]);
 
             return redirect('/admin/modules')->withErrors(['module' => 'The database could not finish this change. Check that the application user can create tables and foreign keys and write settings, then retry.']);

@@ -16,7 +16,7 @@ final class Letter
 {
     public static function clean(string $body): string
     {
-        // Rebuild a tiny formatting vocabulary. Neither attributes nor active content survive.
+        // keep allowed tags without attributes
         $out = '';
         foreach (preg_split('~(<[^>]*>)~u', $body, -1, PREG_SPLIT_DELIM_CAPTURE) as $part) {
             if (preg_match('~^<(/?)(b|i|u|strong|em|p|div|br|ol|ul|li|blockquote|s)(?:\s[^>]*)?/?>$~iD', $part, $m)) {
@@ -337,7 +337,7 @@ final class Letter
         return $out;
     }
 
-    /** Only fixed template field names can add presentation to an escaped value. */
+    // format known fields after escaping
     public static function field(string $key, string $value): string
     {
         $safe = e($value);
@@ -370,7 +370,7 @@ final class Letter
             }
         }
         $html = view('communication.email', compact('p', 'sender', 'subject', 'body', 'signature', 'card', 'images', 'founder', 'context'))->render();
-        // Compose the text alternative separately. It never includes layout CSS, preheaders or hidden HTML.
+        // plain text without the email layout
         $text = static fn (string $copy): string => trim(html_entity_decode(strip_tags(
             preg_replace('~<br\s*/?>\r?\n?|</(?:p|div|td|li)>~i', "\n", $copy)
         ), ENT_QUOTES | ENT_HTML5, 'UTF-8'));

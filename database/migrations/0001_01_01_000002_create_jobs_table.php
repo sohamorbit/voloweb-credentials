@@ -5,9 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 return new class () extends Migration {
-    /**
-     * Run the migrations.
-     */
+    // queue tables
     public function up(): void
     {
         Schema::create('jobs', function (Blueprint $table) {
@@ -44,9 +42,7 @@ return new class () extends Migration {
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+    // rollback
     public function down(): void
     {
         Schema::dropIfExists('jobs');

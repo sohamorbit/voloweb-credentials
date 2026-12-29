@@ -1,4 +1,4 @@
-"""Installer safety checks. No network access, root user or system services required."""
+"""Offline VPS installer tests."""
 
 import importlib.util
 from pathlib import Path

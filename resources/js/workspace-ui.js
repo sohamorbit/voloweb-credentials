@@ -1,4 +1,4 @@
-/* Admin-only UI. Navigation destinations and chart data are rendered by the authorized Blade views. */
+// admin navigation and charts
 (() => {
     const one = (selector) => document.querySelector(selector);
     const all = (selector) => document.querySelectorAll(selector);
@@ -170,7 +170,7 @@
         dialog.showModal();
         if (!errors && !mobile.matches) creator.querySelector('input[name=name]')?.focus();
     }
-    // One date range for both charts, with independent display modes.
+    // shared date range, separate chart modes
     for (const panel of all('.vw-plot')) {
         const plot = panel.querySelector('.vw-graph'),
             table = panel.querySelector('.vw-data');

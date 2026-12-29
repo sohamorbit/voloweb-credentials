@@ -17,7 +17,7 @@ final class CandidateSignature
     ) {
     }
 
-    // Only call after checking the invitation, OTP, reviewed digest and locked offer.
+    // requires a locked offer, verified OTP, link and digest
     public static function fromRequest(Request $request, string $expectedName): self
     {
         $request->validate(['signature_method' => 'sometimes|required|string|in:draw,type,upload', 'consent' => 'accepted']);
@@ -33,7 +33,7 @@ final class CandidateSignature
         ]);
 
         if ($method === 'draw') {
-            // A form already open during the update used the original drawing-only consent.
+            // legacy drawing consent
             $terms = $request->has('signature_method') ? Offers::ELECTRONIC_CONSENT : Offers::CONSENT;
 
             return new self('draw', $terms, strokes: Stamp::strokes($request->input('drawing')));
@@ -57,7 +57,7 @@ final class CandidateSignature
         if (! function_exists('imagettftext') || ! is_readable($font.'.ttf') || ! is_readable($font.'.ufm')) {
             Portal::error('Typed signatures need GD with FreeType and the bundled font. Please upload or draw your signature instead.');
         }
-        // Never silently replace letters in the candidate's name with missing-glyph boxes.
+        // reject missing glyphs
         preg_match_all('/^U (\d+) ;/m', file_get_contents($font.'.ufm'), $matches);
         $supported = array_flip($matches[1]);
         foreach (mb_str_split($name) as $letter) {
@@ -100,7 +100,7 @@ final class CandidateSignature
         if ($width < 24 || $height < 8 || max($width, $height) > 4096 || $width * $height > 6000000) {
             Portal::error('Crop the image to your signature. Use an image up to 6 megapixels and 4096 pixels per side.');
         }
-        // Always decode and rebuild. The original upload and metadata never enter document storage.
+        // re-encode to strip upload metadata
         $source = $format === IMAGETYPE_PNG ? @imagecreatefrompng($path) : @imagecreatefromjpeg($path);
         if (! $source) {
             Portal::error('This image could not be read. Save a new PNG or JPG and try again.');

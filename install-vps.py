@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interactive first install of VoloWeb Credentials Community on a fresh Ubuntu VPS."""
+"""Install Credentials on a fresh Ubuntu VPS."""
 
 import getpass
 import hashlib
@@ -51,7 +51,7 @@ def run(*args, data=None, capture=False, tty=None):
 
 
 def create(path, text, mode=0o600):
-    """Never replace a pre-existing configuration or follow a symlink."""
+    """Create a new file without following symlinks."""
     with path.open("x", encoding="utf-8") as stream:
         stream.write(text)
         os.fchmod(stream.fileno(), mode)
@@ -237,7 +237,7 @@ def prepare_site(domain, archive):
             require(not directory.is_symlink() and (not directory.exists() or not any(directory.iterdir())),
                     f"{directory} contains files. Stopped.")
             run("install", "-d", "-o", SITE_USER, "-g", SITE_USER, "-m", mode, directory)
-        # Extract as the site account. The verified ZIP never enters the web root.
+        # keep the installer ZIP outside the web root
         with archive.open("rb") as package:
             run("runuser", "-u", SITE_USER, "--", "sh", "-c", 'umask 077; cat > "$1"', "sh",
                 PRIVATE / "installer.zip", tty=package)
@@ -278,7 +278,7 @@ def database():
 CREATE USER '{SITE_USER}'@'localhost' IDENTIFIED BY '{password}';
 GRANT ALL PRIVILEGES ON {DB}.* TO '{SITE_USER}'@'localhost';
 """
-        # Never pass even a temporary password in the process list or diagnostics.
+        # send secrets over stdin
         result = subprocess.run(["mariadb", "--protocol=socket", "--user=root"],
                                 input=sql.encode(), capture_output=True)
         require(result.returncode == 0, "Database preparation stopped. Check MariaDB and existing users or databases.")
@@ -303,7 +303,7 @@ def run_wizard(domain, owner, password):
         require(code == str(status).encode(), f"Unexpected HTTP response at {path.split('?')[0]}. Check Apache and PHP-FPM.")
         return body
 
-    # A graceful reload can briefly serve the old site. Retry only this read-only probe.
+    # retry only the read-only probe after reload
     for attempt in range(8):
         try:
             require(request("/vw-setup-probe").strip() == b"vw-route-ready", "Check Apache rewrites.")
@@ -345,7 +345,7 @@ def main():
     prior = preflight()
     require(sys.stdout.isatty(), "Open an interactive SSH terminal to run setup.")
     sys.stdin = open("/dev/tty", encoding="utf-8")
-    # The parent shell may be piping the installer. Ask for secrets on the terminal only.
+    # read secrets from the terminal, even when piped
     print("VoloWeb Credentials Community", VERSION, "· fresh Ubuntu 24.04 VPS")
     domain = prior or hostname(ask("Portal domain, for example verify.example.org"))
     addresses = {item[4][0] for item in socket.getaddrinfo(domain, 443, type=socket.SOCK_STREAM)}

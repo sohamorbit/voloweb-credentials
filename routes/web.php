@@ -100,7 +100,7 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     });
 });
 
-// Signed delivery receipts do not use browser sessions for authentication.
+// signed receipts use provider authentication
 Route::post('mail-events', MailReceipt::class)
     ->withoutMiddleware([ValidateCsrfToken::class])
     ->middleware('throttle:60,1');

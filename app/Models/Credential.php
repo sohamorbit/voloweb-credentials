@@ -8,7 +8,7 @@ class Credential extends Model
 {
     protected $guarded = ['id', 'number', 'version', 'created_by'];
 
-    // Some PDO drivers return numeric columns as strings. Compare the actual revision number.
+    // PDO may return revisions as strings
     protected $casts = [
         'draft' => 'array',
         'pending' => 'boolean',

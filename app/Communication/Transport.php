@@ -19,7 +19,7 @@ final class Transport
         return $raw ? Crypt::decrypt($raw) : null;
     }
 
-    // Only return fixed messages. Server replies and exception text may contain credentials.
+    // SMTP errors can expose credentials
     private static function diagnosis(\Throwable $problem, bool $zepto): string
     {
         $reason = strtolower($problem->getMessage());

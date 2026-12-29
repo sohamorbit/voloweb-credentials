@@ -39,7 +39,7 @@ Artisan::command('credentials:admin', function () {
     $this->info('Administrator created. Configure two-factor authentication after sign-in.');
 });
 Artisan::command('credentials:work', function () {
-    // Direct cPanel jobs and Laravel's scheduler can coexist during migration.
+    // prevent overlapping cron and scheduler runs
     Cache::lock('credentials-worker', 600)->get(function () {
         Bulk::work();
         Postbox::work();

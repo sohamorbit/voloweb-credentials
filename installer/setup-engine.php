@@ -336,7 +336,7 @@ function setUpDatabase(string $dir, string $url, string $owner, PDO $pdo, array 
     if ($empty) {
         $pdo->exec('CREATE TABLE vw_setup_guard (id INT PRIMARY KEY) ENGINE=InnoDB COMMENT='.$pdo->quote($owner));
     }
-    // Test grants on our own scratch table before any application migration.
+    // check database permissions before migration
     if (! $pdo->query("SHOW COLUMNS FROM vw_setup_guard LIKE 'parent_id'")->fetch()) {
         $pdo->exec('ALTER TABLE vw_setup_guard ADD COLUMN parent_id INT NULL, ADD INDEX vw_parent_idx (parent_id), ADD FOREIGN KEY (parent_id) REFERENCES vw_setup_guard(id)');
     }
@@ -391,8 +391,7 @@ function setUpDatabase(string $dir, string $url, string $owner, PDO $pdo, array 
     @unlink(OWNER_FILE);
     @unlink(__DIR__.'/setup-package.php');
 }
-// cPanel can disable shell functions in the web PHP process. This only formats
-// a command for the account owner to copy. It does not execute a shell.
+// format the cron command for manual setup
 function workerCommand(string $dir): string
 {
     ensureSetup(! preg_match('/[%\x00-\x1f\x7f]/', $dir), 'Use a private folder path without control characters or percent signs for cron.');

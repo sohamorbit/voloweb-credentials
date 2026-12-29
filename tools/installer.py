@@ -1,4 +1,4 @@
-"""Build a fresh-install artifact from a clean community checkout, never an installed tenant."""
+"""Package a clean Community checkout."""
 
 import argparse
 import hashlib

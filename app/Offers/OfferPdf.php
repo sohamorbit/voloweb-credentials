@@ -7,7 +7,7 @@ use Carbon\CarbonImmutable;
 use Dompdf\Adapter\CPDF;
 use Dompdf\Dompdf;
 
-/** Layout in PDF points. Text measurement and drawing use the same embedded fonts. */
+// measure and draw in points with the same fonts
 final class OfferPdf
 {
     public const TERMS = 'Keep company and client information confidential. Treat colleagues and customers professionally. Use only the systems, accounts and data you are authorized to access, and only for assigned work.';

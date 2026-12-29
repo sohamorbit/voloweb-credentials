@@ -62,7 +62,7 @@ const featured = [
 ]
 const shortcuts = featured.map(([id,title,text]) => `<a href="${id}.html"><span class="glyph">${icon(pages.find(p=>p.id===id).glyph,21)}</span><span><strong>${title}</strong><small>${text}</small></span>${icon('ChevronRight',16)}</a>`).join('')
 
-// Keep GitHub's Markdown reader and the offline HTML handbook in sync.
+// GitHub version of the offline guide
 function githubGuide(page, source) {
   const directory = Object.entries(navigation).map(([group, entries]) => {
     const links = entries.filter(([id]) => id !== 'index')

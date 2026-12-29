@@ -8,7 +8,7 @@ function h(string $s): string
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 $ready = ! in_array(false, array_column($checks, 1), true);
-// Show the URL-relative folder, never the cPanel account name or full filesystem path.
+// show the URL path only
 $relative = trim(rawurldecode((string) parse_url($url, PHP_URL_PATH)), '/');
 $approvalPath = ($relative === '' ? '' : $relative.'/').'voloweb-approve.txt';
 ?>

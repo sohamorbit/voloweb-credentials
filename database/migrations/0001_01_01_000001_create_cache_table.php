@@ -5,9 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 return new class () extends Migration {
-    /**
-     * Run the migrations.
-     */
+    // cache and locks
     public function up(): void
     {
         Schema::create('cache', function (Blueprint $table) {
@@ -23,9 +21,7 @@ return new class () extends Migration {
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+    // rollback
     public function down(): void
     {
         Schema::dropIfExists('cache');

@@ -160,7 +160,7 @@ class Portal
         if ($endDate->lt($startDate)) {
             return '';
         }
-        // Count whole calendar anniversaries. Full named months can also end on the last day.
+        // count full calendar months through the last day
         $until = ($startDate->day === 1 && $endDate->isLastOfMonth()) ? $endDate->addDay() : $endDate;
         $months = ($until->year - $startDate->year) * 12 + $until->month - $startDate->month;
         if ($startDate->addMonthsNoOverflow($months)->gt($until)) {

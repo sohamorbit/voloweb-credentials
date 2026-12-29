@@ -1346,7 +1346,7 @@ summary {
     margin-top: 6px;
     font-size: 16px;
 }
-/* Public portal and brand editor */
+/* portal and branding */
 body {
     --soft: color-mix(in srgb, var(--brand) 10%, var(--card));
     --halo: color-mix(in srgb, var(--brand) 5%, var(--card));

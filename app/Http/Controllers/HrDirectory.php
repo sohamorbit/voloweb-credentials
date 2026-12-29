@@ -43,7 +43,7 @@ final class HrDirectory
                 ->selectRaw("h.id, h.name, 'team', 'HR contact', case when h.active = 1 and (h.user_id is null or enabled.id is not null) then 'Active' else 'Inactive' end, 'contact'");
             $records->unionAll($team);
         }
-        // Show an eligible account once. Its linked contact takes its place when one exists.
+        // prefer the linked contact over a duplicate account
         $accounts = DB::table('users as u')->join('roles as r', 'r.id', '=', 'u.role_id')
             ->whereIn('r.name', HrContacts::ROLES)
             ->when(! $admin, fn ($q) => $q->where(fn ($q) => $q->where('u.id', $me->id)->orWhere(fn ($q) => $q->where('r.name', 'HR Manager')->where('u.active', true))))

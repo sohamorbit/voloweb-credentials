@@ -115,7 +115,7 @@ class Registry
         }
         $d['organization'] = $s['organization'];
         $d['website'] = $s['website'];
-        // Preserve the verification card style when a template is redesigned later.
+        // save the original verification layout
         $d['wave_card'] = DB::table('certificate_templates')->where('id', $d['template_id'] ?? 0)->value('background') === Designs::WAVE_ART;
         $d['logo'] = $s['logo'];
         $d['signer'] = $sig?->name;
@@ -207,7 +207,7 @@ class Registry
         $prefix = $s['prefix'].'-'.DB::table('credential_types')->find($d['type_id'])->code.'-'.substr($d['issue_date'], 0, 4).'-';
         DB::table('number_sequences')->insertOrIgnore(['prefix' => $prefix, 'last' => 0]);
         $q = DB::table('number_sequences')->where('prefix', $prefix);
-        // Serialize allocations per category and year, including simultaneous batch work.
+        // lock numbering by category and year
         $q->lockForUpdate()->first();
         $digits = max(4, min(9, (int) $s['digits']));
         for ($attempt = 0; $attempt < 64; $attempt++) {

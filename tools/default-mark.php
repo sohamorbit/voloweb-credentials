@@ -1,6 +1,6 @@
 <?php
 
-// Rebuild the generic fallback assets using the bundled OFL font and GD.
+// fallback logo and icons
 $font = __DIR__.'/../resources/certificates/fonts/JakartaBold.ttf';
 foreach (['mark' => 240, 'credentials' => 1440] as $name => $width) {
     $im = imagecreatetruecolor($width, 240);
