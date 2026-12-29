@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://voloweb.io/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-dark.png">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/footer-voloweb-v1.webp">
       <img src="docs/assets/voloweb.webp" alt="VoloWeb" width="340">
     </picture>
   </a>
