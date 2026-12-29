@@ -1,49 +1,152 @@
-# VoloWeb Credentials – Certificate Generator & Verification System
+# VoloWeb Credentials · Certificate Generator & Verification
 
-VoloWeb Credentials is a self-hosted Laravel application for issuing certificates, checking their validity and managing private HR documents. Each installation has its own database, domain, branding and administrator accounts.
+<p align="center">
+  <a href="https://voloweb.io/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-dark.png">
+      <img src="docs/assets/voloweb.webp" alt="VoloWeb" width="340">
+    </picture>
+  </a>
+</p>
 
-Recipients can share a verification link or a QR code. Visitors can look up an exact certificate ID. The public portal has no directory of recipients. Offer letters, acceptance records and HR profiles stay in the authenticated workspace or an invitation-specific signing flow.
+<p align="center">
+  <strong>Design PDF certificates, issue them in batches and verify them with a QR code.</strong><br>
+  A self-hosted Laravel application for internship programs, training teams and HR departments.
+</p>
 
-## Getting started
+<p align="center">
+  <a href="https://github.com/sohamorbit/voloweb-credentials/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/sohamorbit/voloweb-credentials?color=6D38DB&amp;style=flat-square"></a>
+  <a href="https://github.com/sohamorbit/voloweb-credentials/commits/main/"><img alt="Last commit" src="https://img.shields.io/github/last-commit/sohamorbit/voloweb-credentials?color=5264CA&amp;style=flat-square"></a>
+  <a href="docs/install.md"><img alt="PHP 8.3 or newer" src="https://img.shields.io/badge/PHP-8.3%2B-6651AE?style=flat-square&amp;logo=php&amp;logoColor=white"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/sohamorbit/voloweb-credentials?color=16836E&amp;style=flat-square"></a>
+  <a href="https://github.com/sohamorbit/voloweb-credentials/issues"><img alt="Open issues" src="https://img.shields.io/github/issues-raw/sohamorbit/voloweb-credentials?color=AE486A&amp;style=flat-square"></a>
+</p>
 
-For shared hosting, download the [Community installer](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.2/Credentials-Community-v0.4.2-Installer.zip) from [Releases](https://github.com/sohamorbit/voloweb-credentials/releases). The source ZIP is for development. The Community installer verifies site ownership with a file you upload. You do not need a license key or a paid hosting plan from VoloWeb.
+<p align="center">
+  <a href="https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.2/Credentials-Community-v0.4.2-Installer.zip"><strong>Download installer</strong></a>
+  &nbsp; · &nbsp; <a href="docs/README.md">Read the handbook</a>
+  &nbsp; · &nbsp; <a href="#features-and-screenshots">View screenshots</a>
+  &nbsp; · &nbsp; <a href="https://github.com/sohamorbit/voloweb-credentials/issues">Get help</a>
+</p>
 
-[Open the illustrated handbook](docs/README.md). To use the search and image viewer offline, extract the [offline handbook](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.2/VoloWeb-Credentials-Docs-v0.4.2.zip) and open `docs/index.html` in a browser. Keep the `assets` directory beside the HTML files.
+## 📝 Overview
 
-| Goal | Guide |
-| --- | --- |
-| Install a new portal on shared hosting | [Install the standalone ZIP](INSTALL-CODES.md) |
-| Confirm site ownership | [Upload the approval file](docs/approval.md) |
-| Install on a virtual private server | [VPS setup](docs/vps.md) |
-| Activate managed hosting | [Cloud activation](docs/cloud.md) |
-| Build the application or run tests | [Developer guide](CONTRIBUTING.md) |
-| Review dependency licenses | [Third-party notices](THIRD-PARTY.md) |
+When an internship ends, HR can record the dates, projects and skills, then prepare a draft for an authorized issuer to review. Approval produces a PDF with a unique ID and QR code. An employer can scan the code to check the current status on your own domain.
 
-The prebuilt installer includes PHP dependencies and compiled frontend assets. The server needs PHP 8.3 or newer, a dedicated MySQL or MariaDB database, HTTPS and a once-per-minute cron job. Node.js is only used during development and builds.
+You choose which project details appear publicly. Visitors need the certificate ID or verification link. They cannot browse a list of recipients. Offer letters, agreements and staff records stay private.
 
-## Installation preview
+| Issuer dashboard | Public verification portal |
+| :---: | :---: |
+| [![Administrator dashboard showing issuance and verification activity](docs/assets/screens/dashboard.png)](docs/assets/screens/dashboard.png) | [![Public portal with certificate ID lookup and QR scanning](docs/assets/screens/portal.png)](docs/assets/screens/portal.png) |
 
-![VoloWeb Credentials installer with hosting checks and site approval](docs/assets/screens/check.png)
+## 🚀 Getting started
 
-## First sign-in
+> [!TIP]
+> For a new self-hosted portal, choose the **[Community installer ZIP](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.2/Credentials-Community-v0.4.2-Installer.zip)** from the release assets. It includes PHP dependencies and compiled frontend files. The Community edition requires no license key, subscription, Docker or running Node.js server.
 
-1. Open `/login` and enable two-factor authentication for the administrator.
-2. Open **Settings → Brand and homepage**. Set the organization name, support mailbox, logo, site colours and verification page layout. Use public artwork here. Upload signatures separately under **Authorized signatures**.
-3. Set up departments, categories and certificate templates. Create a draft with test details and review its PDF and public fields before issuing it.
-4. Open **Modules** to enable the HR workspace or Communication Center. Assign staff roles, configure a sender and test delivery with a mailbox you control before enabling live mail.
+### 📦 Requirements
 
-## Inside the workspace
+- PHP **8.3 or newer** for the website and command line, with the [required extensions](docs/install.md#check-your-hosting).
+- HTTPS, Apache-compatible URL rewriting and an empty site folder.
+- A dedicated MySQL or MariaDB database and a private directory outside all web roots.
+- One cron job running every minute. Configure [SMTP](docs/email.md) for outgoing email.
 
-[Design a certificate](docs/templates.md) · [Issue a batch from CSV](docs/bulk.md) · [Verify with a QR code](docs/verification.md) · [Manage private offers](docs/offers.md)
+### 🛠️ Install on cPanel
 
-![VoloWeb Credentials template editor with the placement controls for a recipient name](docs/assets/screens/designer.png)
+1. Create an empty database and assign a dedicated database user. Select PHP 8.3 or newer for the portal domain.
+2. Extract the [installer ZIP](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.2/Credentials-Community-v0.4.2-Installer.zip) into the empty web folder. Remove the uploaded ZIP after extraction.
+3. Open `https://your-domain.example/install.php`. Download the [site approval file](docs/approval.md), upload it beside `install.php` and return to the same browser.
+4. Enter the database details, confirm the private application path and create the first administrator.
+5. Copy the [cron command](docs/cron.md) from the finish screen. Sign in at `/login` and [enable two-factor authentication](docs/access.md#protect-your-account).
 
-## Running the portal
+| Hosting checks | Database connection | First administrator |
+| :---: | :---: | :---: |
+| [![Server checks and approval file](docs/assets/screens/check.png)](docs/assets/screens/check.png) | [![Database settings and private folder options](docs/assets/screens/database.png)](docs/assets/screens/database.png) | [![Organization and first administrator setup](docs/assets/screens/administrator.png)](docs/assets/screens/administrator.png) |
 
-- Use `php artisan credentials:check` from the private application folder to review configuration. The command also checks for an active signature and mail settings. It sends no messages.
-- Keep the original application key, private files and database together in a protected backup. Restore them together on an isolated host before replacing a working installation.
-- Treat a new-install archive as a fresh deployment. Review migrations and release-specific instructions before updating an existing installation.
+[Full cPanel walkthrough](docs/install.md) · [VPS installation](docs/vps.md) · [Managed Cloud activation](docs/cloud.md) · [Build from source](CONTRIBUTING.md)
 
-## License
+> [!IMPORTANT]
+> Use the installer on an empty site. For a working portal, [back up the database, private files and application key](docs/maintenance.md) before planning an update.
 
-The Community application is distributed under the [MIT License](LICENSE). The fonts, libraries and other third-party assets retain their own [license terms](THIRD-PARTY.md).
+<a name="features-and-screenshots"></a>
+
+## ✨ Features and screenshots
+
+Select any screenshot to open it at full size. The examples use a fictional organization.
+
+### 🎨 Certificate templates and branding
+
+Start with a built-in design or upload a background. Drag the recipient name, issue date, signature and QR code into place. Choose A4 portrait, landscape or a custom size, then check the layout in a PDF or PNG proof.
+
+| Template gallery | Visual editor | Portal branding |
+| :---: | :---: | :---: |
+| [![Reusable certificate designs](docs/assets/screens/gallery.png)](docs/assets/screens/gallery.png) | [![Certificate editor with position and typography controls](docs/assets/screens/designer.png)](docs/assets/screens/designer.png) | [![Logo, colour and homepage options](docs/assets/screens/branding.png)](docs/assets/screens/branding.png) |
+
+[Design a certificate](docs/templates.md) · [Customize your portal](docs/branding.md) · [Manage signatories](docs/signatures.md)
+
+### 🏆 Individual and bulk issuance
+
+Prepare a single certificate in five steps, or import up to **500 new recipients** in a CSV file. Preview the public details and check for duplicate IDs before approval. If a name needs correcting, reissue the certificate and keep the previous version in its history.
+
+| Project visibility | Certificate preview | CSV import |
+| :---: | :---: | :---: |
+| [![Project details and public visibility controls](docs/assets/screens/projects.png)](docs/assets/screens/projects.png) | [![An internship certificate draft beside its content fields](docs/assets/screens/content.png)](docs/assets/screens/content.png) | [![Batch import with template and signatory selection](docs/assets/screens/bulk.png)](docs/assets/screens/bulk.png) |
+
+[Issue your first certificate](docs/issue.md) · [Prepare a CSV batch](docs/bulk.md) · [Correct or revoke a certificate](docs/issue.md#correct-or-revoke)
+
+### 🔎 QR verification and analytics
+
+Scan a printed QR code, upload a QR image or enter the full certificate ID. The result shows whether the record is valid, expired, revoked or replaced. Recipients can share an approved credential on LinkedIn. Administrators can review daily verification requests by date range.
+
+| Verification analytics | Team access |
+| :---: | :---: |
+| [![Verification requests and issuance counts by date](docs/assets/screens/analytics.png)](docs/assets/screens/analytics.png) | [![Staff accounts and role assignment](docs/assets/screens/team.png)](docs/assets/screens/team.png) |
+
+[Check a credential](docs/verification.md) · [Assign staff roles](docs/access.md#choose-a-role)
+
+### 💼 HR profiles and private offer letters
+
+Track onboarding, attendance, assignments and reviews. Send a candidate an expiring invitation to review an offer. After email verification, the candidate can decline or accept with a typed, uploaded or drawn signature. HR can check the signed PDF against its saved hash.
+
+| People directory | HR contact profile | Letters and agreements |
+| :---: | :---: | :---: |
+| [![Private directory of interns, employees and HR staff](docs/assets/screens/people.png)](docs/assets/screens/people.png) | [![HR contact details and account linking](docs/assets/screens/profile.png)](docs/assets/screens/profile.png) | [![Private offer letters, experience letters and NDA records](docs/assets/screens/letters.png)](docs/assets/screens/letters.png) |
+
+[Manage HR profiles](docs/hr.md) · [Review and sign an offer](docs/offers.md) · [Enable optional modules](docs/access.md#enable-a-module)
+
+### 📧 Email and delivery tracking
+
+Set up a sender for each team, test it with a mailbox you control and enable live delivery when ready. Use message history to investigate a failed delivery without issuing a second certificate.
+
+| Communication Center | Sender identities | Message composer |
+| :---: | :---: | :---: |
+| [![Delivery queue and recent messages](docs/assets/screens/mail.png)](docs/assets/screens/mail.png) | [![Sender addresses and verification state](docs/assets/screens/identities.png)](docs/assets/screens/identities.png) | [![Compose a message with a template and delivery options](docs/assets/screens/compose.png)](docs/assets/screens/compose.png) |
+
+[Connect SMTP](docs/email.md#connect-smtp) · [Test a sender](docs/email.md#test-the-sender) · [Trace a message](docs/email.md#trace-a-message)
+
+## ❓ Need help?
+
+Start with the [troubleshooting guide](docs/troubleshooting.md) or [download the offline handbook](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.2/VoloWeb-Credentials-Docs-v0.4.2.zip) and open `docs/index.html`.
+
+If you have terminal access, run these checks in the private application folder to review the PHP version and portal configuration without sending email.
+
+```sh
+php -v
+php artisan credentials:check
+```
+
+For a reproducible bug, [open an issue](https://github.com/sohamorbit/voloweb-credentials/issues/new) with the release, PHP version and steps to reproduce. Keep personal records, passwords, application keys, invitation links and signatures out of public issues.
+
+## 👥 Contributors
+
+Maintained by [VoloWeb](https://voloweb.io/) · [@sohamorbit](https://github.com/sohamorbit) · [All contributors](https://github.com/sohamorbit/voloweb-credentials/graphs/contributors)
+
+Contributions are welcome. The [developer guide](CONTRIBUTING.md) covers local setup, tests, building the installer and updating the illustrated handbook.
+
+## 🙏 Acknowledgments and license
+
+Built with Laravel, Blade, Tailwind CSS and Alpine.js. Dompdf renders certificates, BaconQrCode generates the QR codes and jsQR reads them in the browser.
+
+VoloWeb Credentials Community is available under the [MIT License](LICENSE). See [third-party notices](THIRD-PARTY.md) for the licenses of bundled libraries, fonts and icons.
+
+<p align="center"><a href="https://voloweb.io/"><strong>voloweb.io</strong></a> &nbsp; · &nbsp; <a href="docs/README.md">Documentation</a> &nbsp; · &nbsp; <a href="https://github.com/sohamorbit/voloweb-credentials/releases">Releases</a></p>
