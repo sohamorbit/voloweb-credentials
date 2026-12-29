@@ -20,7 +20,59 @@
 <main id="main" tabindex="-1">
 <div class="crumb"><a href="index.html" aria-label="Documentation home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Getting started</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><b>Install on a VPS</b></div>
 <article><h1>Install on a VPS</h1><div class="intro"><p>Install VoloWeb Credentials on a dedicated VPS using Apache, HTTPS, PHP 8.3 or newer and MySQL or MariaDB. This walkthrough uses Ubuntu 24.04 with Apache and PHP 8.3. If your VPS already has a hosting panel, use its site tools and the <a href="install.html">cPanel instructions</a> instead.</p>
-</div><h2 id="1-prepare-a-separate-site"><a href="#1-prepare-a-separate-site">1. Prepare a separate site</a></h2>
+</div><h2 id="one-command-installation-on-ubuntu-24-04"><a href="#one-command-installation-on-ubuntu-24-04">One-command installation on Ubuntu 24.04</a></h2>
+<p>Choose this method for a <strong>new, dedicated Ubuntu 24.04 LTS VPS</strong>. It configures system services and starts a new portal. Never run it on a WHM, cPanel, Plesk or billing server, a machine with existing sites, or a server you use for customer data. For an existing portal, follow <a href="maintenance.html">Backups and updates</a>.</p>
+<ol>
+<li>Create a DNS A record for your portal hostname pointing directly to the VPS. If an AAAA record exists, it must also reach this VPS over IPv6. Allow inbound TCP traffic on ports 80 and 443. Keep SSH open.</li>
+<li>Connect over SSH with sudo access. You need a terminal, systemd, Python 3, curl, iproute2, at least 2 GiB of free disk space and the Ubuntu main and universe repositories. Ensure the machine can reach Ubuntu, GitHub and Let's Encrypt.</li>
+<li><a href="https://github.com/sohamorbit/voloweb-credentials/blob/6f7354ce43f179cd3448ab621274dfce895c5293/install-vps.py">Inspect the pinned installer</a> before giving it root privileges. Paste the complete line in the SSH terminal.</li>
+</ol>
+<div class="snippet"><button class="copy" aria-label="Copy text"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><pre tabindex="0"><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/sohamorbit/voloweb-credentials/6f7354ce43f179cd3448ab621274dfce895c5293/install-vps.py | sudo python3 -I -
+</code></pre></div>
+<p>Enter the domain without a scheme or path, check the IP addresses, then type the domain again to confirm. Enter the organization name, public support mailbox, private administrator name and email, and a unique password of at least 12 characters. Password input stays hidden. Respond to Certbot's prompts for HTTPS registration and its terms.</p>
+<p>The installer verifies the SHA-256 checksum of the Community v0.4.2 ZIP. It installs Apache, PHP 8.3-FPM, MariaDB, cron and Certbot. It creates the site user <code>vwportal</code>, a database named <code>vwcredentials</code> and a random database password. It runs the ownership and setup steps over local HTTPS. Only loopback requests can reach <code>install.php</code>. No browser setup or manual database entry is needed.</p>
+<p><strong>When setup finishes</strong>, open the printed <code>https://your-domain.example/login</code> address on your own domain. <a href="access.html#protect-your-account">Enable two-factor authentication</a>, review the organization website under <a href="branding.html">Branding</a> and <a href="email.html">configure SMTP</a>. The portal domain is the initial organization website. Skip the manual steps below, including the second cron setup.</p>
+<h2 id="automatic-setup-paths-and-recovery"><a href="#automatic-setup-paths-and-recovery">Automatic setup paths and recovery</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public files</td>
+<td><code>/srv/voloweb-credentials/public_html</code></td>
+</tr>
+<tr>
+<td>Private app, environment and storage</td>
+<td><code>/srv/voloweb-credentials/private/app</code></td>
+</tr>
+<tr>
+<td>Dedicated PHP pool</td>
+<td><code>/etc/php/8.3/fpm/pool.d/voloweb.conf</code></td>
+</tr>
+<tr>
+<td>Apache site files</td>
+<td><code>/etc/apache2/sites-available/voloweb-http.conf</code> and <code>voloweb-https.conf</code></td>
+</tr>
+<tr>
+<td>Worker schedule</td>
+<td><code>/etc/cron.d/voloweb-credentials</code></td>
+</tr>
+<tr>
+<td>Root-only setup state</td>
+<td><code>/var/lib/voloweb-credentials-setup/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>If HTTPS validation fails, check the A and AAAA records, DNS proxy settings and inbound port 80 before retrying. See the <a href="https://eff-certbot.readthedocs.io/en/latest/using.html#webroot">Certbot webroot guide</a>. For missing PHP packages, check that the Ubuntu universe repository is enabled.</p>
+<p>For an interrupted setup, keep the state directory private and intact. After correcting the error, run the same command on the same otherwise empty VPS with the same details. Complete steps are reused where possible. The ownership session expires after 24 hours. If setup reports a conflicting file, account or database, stop and inspect the existing installation. Never delete a database or the private folder to force another run.</p>
+<p>If <code>public_html/portal-location.php</code> exists, setup is locked. Check <code>/login</code> first. If the worker step failed after installation, check the schedule above and use the <a href="cron.html">cron guide</a> to restore a missing entry. Keep only one schedule. Back up the private app, application key and database before making changes.</p>
+<h2 id="manual-installation"><a href="#manual-installation">Manual installation</a></h2>
+<p>Use the following steps only if you chose to manage the web server, HTTPS certificate, database and PHP pool yourself.</p>
+<h2 id="1-prepare-a-separate-site"><a href="#1-prepare-a-separate-site">1. Prepare a separate site</a></h2>
 <p>Point a new hostname at the VPS and configure a valid HTTPS certificate for it. Use a dedicated site account and PHP-FPM pool. Keep your private application folder outside all document roots. Replace <code>verify.example.test</code> and the example account <code>credentials</code> throughout this guide.</p>
 <p>On a fresh Ubuntu 24.04 server, these packages supply the web runtime. On a shared server, have the server administrator provision an isolated site using the existing stack.</p>
 <div class="snippet"><button class="copy" aria-label="Copy text"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><pre tabindex="0"><code class="language-sh">sudo apt update
@@ -70,7 +122,7 @@ unzip -n Credentials-Community-v0.4.2-Installer.zip -d public_html
 <div class="pager"><a href="cloud.html"><small>Previous</small><strong><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Cloud activation</strong></a><a href="cron.html"><small>Next</small><strong>Cron jobs<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></strong></a></div>
 <footer>VoloWeb Credentials · Guides v0.4.2<a href="#main">Back to top <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></footer>
 </main>
-<aside><div class="toc-title"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page</div><div class="toc"><a href="#1-prepare-a-separate-site">1. Prepare a separate site</a><a href="#2-configure-the-web-directory">2. Configure the web directory</a><a href="#3-install-as-the-site-user">3. Install as the site user</a><a href="#4-schedule-the-worker">4. Schedule the worker</a></div>
+<aside><div class="toc-title"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page</div><div class="toc"><a href="#one-command-installation-on-ubuntu-24-04">One-command installation on Ubuntu 24.04</a><a href="#automatic-setup-paths-and-recovery">Automatic setup paths and recovery</a><a href="#manual-installation">Manual installation</a><a href="#1-prepare-a-separate-site">1. Prepare a separate site</a><a href="#2-configure-the-web-directory">2. Configure the web directory</a><a href="#3-install-as-the-site-user">3. Install as the site user</a><a href="#4-schedule-the-worker">4. Schedule the worker</a></div>
 <div class="extra"><button class="print"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Print this guide</button>
 <a href="troubleshooting.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Troubleshooting</a></div></aside>
 </div>

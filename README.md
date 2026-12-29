@@ -42,9 +42,23 @@ You choose which project details appear publicly. Visitors need the certificate 
 ## 🚀 Getting started
 
 > [!TIP]
-> For a new self-hosted portal, choose the **[Community installer ZIP](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.2/Credentials-Community-v0.4.2-Installer.zip)** from the release assets. It includes PHP dependencies and compiled frontend files. The Community edition requires no license key, subscription, Docker or running Node.js server.
+> For cPanel or manual installation, choose the **[Community installer ZIP](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.2/Credentials-Community-v0.4.2-Installer.zip)** from the release assets. It includes PHP dependencies and compiled frontend files. The Community edition requires no license key, subscription, Docker or running Node.js server.
 
-### 📦 Requirements
+### 🖥️ One-command VPS setup
+
+Use a **fresh, dedicated Ubuntu 24.04 LTS VPS** with SSH and sudo. Point your portal domain to the server and allow inbound TCP ports 80 and 443. Keep this command off hosting panels, billing servers and machines that already run websites.
+
+[Review the installer](https://github.com/sohamorbit/voloweb-credentials/blob/6f7354ce43f179cd3448ab621274dfce895c5293/install-vps.py) before running it as root. Paste this line into your SSH terminal.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sohamorbit/voloweb-credentials/6f7354ce43f179cd3448ab621274dfce895c5293/install-vps.py | sudo python3 -I -
+```
+
+Confirm your domain, enter your organization and first administrator details, and follow the HTTPS prompts. Setup installs Apache, PHP 8.3-FPM and MariaDB, checks the Community ZIP, creates the portal and schedules its worker. Sign in at the URL printed at the end.
+
+[Prerequisites, paths and recovery](docs/vps.md#one-command-installation-on-ubuntu-2404) · [Manual VPS setup](docs/vps.md#1-prepare-a-separate-site)
+
+### 📦 Requirements for manual installation
 
 - PHP **8.3 or newer** for the website and command line, with the [required extensions](docs/install.md#check-your-hosting).
 - HTTPS, Apache-compatible URL rewriting and an empty site folder.
