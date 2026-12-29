@@ -20,8 +20,14 @@ The test suite uses an in-memory SQLite database. Start with a clean configurati
 
 ```sh
 php vendor/bin/pint --test --no-cache
+composer audit --locked
+composer audit --working-dir=resources/offer-stamp --locked
+npm audit --package-lock-only --ignore-scripts
+python3 -I -B tests/test_vps_installer.py
 APP_ENV=testing APP_KEY="$(php -r 'echo "base64:".base64_encode(random_bytes(32));')" DB_CONNECTION=sqlite DB_DATABASE=:memory: php vendor/bin/phpunit
 ```
+
+The VPS safety checks require Python 3.11+ and run without root, network access or system services.
 
 Run `php vendor/bin/pint` to apply the PSR-12 configuration. Rebuild browser assets after changing a template, stylesheet or script.
 
@@ -31,7 +37,7 @@ Run `php vendor/bin/pint` to apply the PSR-12 configuration. Rebuild browser ass
 python3 tools/installer.py
 ```
 
-The resulting `dist/Credentials-Community-v0.4.2-Installer.zip` includes locked runtime dependencies and compiled assets. Set `COMPOSER_PHAR` to an absolute path when Composer is available only as a PHAR. Test a new installation over HTTPS with a dedicated database before distributing an archive.
+The resulting `dist/Credentials-Community-v0.4.3-Installer.zip` includes locked runtime dependencies and compiled assets. Set `COMPOSER_PHAR` to an absolute path when Composer is available only as a PHAR. Test a new installation over HTTPS with a dedicated database before distributing an archive.
 
 ## Maintain the handbook
 

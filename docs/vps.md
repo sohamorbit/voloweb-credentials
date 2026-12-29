@@ -10,15 +10,15 @@ Choose this method for a **new, dedicated Ubuntu 24.04 LTS VPS**. It configures 
 
 1. Create a DNS A record for your portal hostname pointing directly to the VPS. If an AAAA record exists, it must also reach this VPS over IPv6. Allow inbound TCP traffic on ports 80 and 443. Keep SSH open.
 2. Connect over SSH with sudo access. You need a terminal, systemd, Python 3, curl, iproute2, at least 2 GiB of free disk space and the Ubuntu main and universe repositories. Ensure the machine can reach Ubuntu, GitHub and Let's Encrypt.
-3. [Inspect the pinned installer](https://github.com/sohamorbit/voloweb-credentials/blob/6f7354ce43f179cd3448ab621274dfce895c5293/install-vps.py) before giving it root privileges. Paste the complete line in the SSH terminal.
+3. [Inspect the pinned installer](https://github.com/sohamorbit/voloweb-credentials/blob/69d12378c61660f0078dfbb4382355e50e4b2030/install-vps.py) before giving it root privileges. Paste the complete line in the SSH terminal.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/sohamorbit/voloweb-credentials/6f7354ce43f179cd3448ab621274dfce895c5293/install-vps.py | sudo python3 -I -
+curl -fsSL https://raw.githubusercontent.com/sohamorbit/voloweb-credentials/69d12378c61660f0078dfbb4382355e50e4b2030/install-vps.py | sudo python3 -I -
 ```
 
 Enter the domain without a scheme or path, check the IP addresses, then type the domain again to confirm. Enter the organization name, public support mailbox, private administrator name and email, and a unique password of at least 12 characters. Password input stays hidden. Respond to Certbot's prompts for HTTPS registration and its terms.
 
-The installer verifies the SHA-256 checksum of the Community v0.4.2 ZIP. It installs Apache, PHP 8.3-FPM, MariaDB, cron and Certbot. It creates the site user `vwportal`, a database named `vwcredentials` and a random database password. It runs the ownership and setup steps over local HTTPS. Only loopback requests can reach `install.php`. No browser setup or manual database entry is needed.
+The installer verifies the SHA-256 checksum of the Community v0.4.3 ZIP. It installs Apache, PHP 8.3-FPM, MariaDB, cron and Certbot. It creates the site user `vwportal`, a database named `vwcredentials` and a random database password. It runs the ownership and setup steps over local HTTPS. Only loopback requests can reach `install.php`. No browser setup or manual database entry is needed.
 
 **When setup finishes**, open the printed `https://your-domain.example/login` address on your own domain. [Enable two-factor authentication](access.md#protect-your-account), review the organization website under [Branding](branding.md) and [configure SMTP](email.md). The portal domain is the initial organization website. Skip the manual steps below, including the second cron setup.
 
@@ -93,7 +93,7 @@ Upload the installer ZIP outside the web root. As the site user, extract it into
 
 ```sh
 cd /srv/credentials
-unzip -n Credentials-Community-v0.4.2-Installer.zip -d public_html
+unzip -n Credentials-Community-v0.4.3-Installer.zip -d public_html
 ```
 
 Open `https://verify.example.test/install.php` on your own domain. Confirm all checks pass, download the approval file, then upload it beside `install.php` using SFTP. Continue from the original browser.

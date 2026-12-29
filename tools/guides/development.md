@@ -27,7 +27,7 @@ APP_ENV=testing APP_KEY="$(php -r 'echo "base64:".base64_encode(random_bytes(32)
 python3 tools/installer.py
 ```
 
-Check `dist/Credentials-Community-v0.4.2-Installer.zip`. If necessary, set `COMPOSER_PHAR` to an absolute path. Test on an empty HTTPS site with its own database before distribution.
+Check `dist/Credentials-Community-v0.4.3-Installer.zip`. If necessary, set `COMPOSER_PHAR` to an absolute path. Test on an empty HTTPS site with its own database before distribution.
 
 ## Update the documentation
 

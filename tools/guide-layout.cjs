@@ -31,12 +31,12 @@ module.exports = function renderPage({icon,escape,navigation,pages,page,position
 </div></header>
 <div class="layout">
 <div class="shade" hidden></div>
-<nav id="navigation" aria-label="Guides"><div class="edition">${icon('Layers',19)}<strong>Credentials</strong><span>v0.4.2</span></div>${nav}</nav>
+<nav id="navigation" aria-label="Guides"><div class="edition">${icon('Layers',19)}<strong>Credentials</strong><span>v0.4.3</span></div>${nav}</nav>
 <main id="main" tabindex="-1">
 <div class="crumb"><a href="index.html" aria-label="Documentation home">${icon('House',16)}</a>${icon('ChevronRight',14)}<span>${escape(group)}</span>${icon('ChevronRight',14)}<b>${escape(label)}</b></div>
 <article><h1>${escape(title)}</h1><div class="intro">${intro}</div>${id==='index'?feature:''}${article}</article>
 <div class="pager">${pager(-1)}${pager(1)}</div>
-<footer>VoloWeb Credentials · Guides v0.4.2<a href="#main">Back to top ${icon('ArrowUp',15)}</a></footer>
+<footer>VoloWeb Credentials · Guides v0.4.3<a href="#main">Back to top ${icon('ArrowUp',15)}</a></footer>
 </main>
 <aside><div class="toc-title">${icon('List',17)}On this page</div><div class="toc">${toc}</div>
 <div class="extra"><button class="print">${icon('Printer',16)}Print this guide</button>

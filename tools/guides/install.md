@@ -31,7 +31,7 @@ For example, cPanel might display `account_credentials` and `account_portal`. Us
 
 ## 3. Upload the installer
 
-Use **Credentials-Community-v0.4.2-Installer.zip**. The source ZIP is for developers. The documentation ZIP contains this handbook.
+Use **Credentials-Community-v0.4.3-Installer.zip**. The source ZIP is for developers. The documentation ZIP contains this handbook.
 
 1. Open **Files → File Manager**, select the empty web folder and choose **Upload**.
 2. Select the uploaded installer ZIP and choose **Extract**. Check the destination in the dialog.

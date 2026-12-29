@@ -8,7 +8,7 @@ Use the standalone installer for a **new, empty site**. A source archive contain
 2. Select PHP 8.3 or newer for the site and CLI. Enable cURL, DOM, Fileinfo, GD with FreeType, mbstring, OpenSSL, PDO MySQL, XML and Zip. Allow at least 128 MB of PHP memory. Larger PDFs may need more.
 3. Create a dedicated empty MySQL or MariaDB database and a separate user. Assign that user privileges on this database only. Save the full database and user names, including any account prefixes.
 4. Identify a writable directory in the account home outside **every** public document root. Allow space for the application, uploads and backups. Use a new private folder for each installation.
-5. Extract `Credentials-Community-v0.4.2-Installer.zip` in the chosen empty web directory. Confirm that `install.php`, `index.php` and `.htaccess` are together. Remove the uploaded ZIP.
+5. Extract `Credentials-Community-v0.4.3-Installer.zip` in the chosen empty web directory. Confirm that `install.php`, `index.php` and `.htaccess` are together. Remove the uploaded ZIP.
 
 ## Approve the site
 

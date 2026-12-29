@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.2/Credentials-Community-v0.4.2-Installer.zip"><strong>Download installer</strong></a>
+  <a href="https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.3/Credentials-Community-v0.4.3-Installer.zip"><strong>Download installer</strong></a>
   &nbsp; · &nbsp; <a href="docs/README.md">Read the handbook</a>
   &nbsp; · &nbsp; <a href="#features-and-screenshots">View screenshots</a>
   &nbsp; · &nbsp; <a href="https://github.com/sohamorbit/voloweb-credentials/issues">Get help</a>
@@ -42,16 +42,18 @@ You choose which project details appear publicly. Visitors need the certificate 
 ## 🚀 Getting started
 
 > [!TIP]
-> For cPanel or manual installation, choose the **[Community installer ZIP](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.2/Credentials-Community-v0.4.2-Installer.zip)** from the release assets. It includes PHP dependencies and compiled frontend files. The Community edition requires no license key, subscription, Docker or running Node.js server.
+> For cPanel or manual installation, choose the **[Community installer ZIP](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.3/Credentials-Community-v0.4.3-Installer.zip)** from the release assets. It includes PHP dependencies and compiled frontend files. The Community edition requires no license key, subscription, Docker or running Node.js server.
+
+Already running Community v0.4.2? Follow the [v0.4.3 update guide](docs/maintenance.md#update-community-from-v042-to-v043) to keep your existing data and application key.
 
 ### 🖥️ One-command VPS setup
 
 Use a **fresh, dedicated Ubuntu 24.04 LTS VPS** with SSH and sudo. Point your portal domain to the server and allow inbound TCP ports 80 and 443. Keep this command off hosting panels, billing servers and machines that already run websites.
 
-[Review the installer](https://github.com/sohamorbit/voloweb-credentials/blob/6f7354ce43f179cd3448ab621274dfce895c5293/install-vps.py) before running it as root. Paste this line into your SSH terminal.
+[Review the installer](https://github.com/sohamorbit/voloweb-credentials/blob/69d12378c61660f0078dfbb4382355e50e4b2030/install-vps.py) before running it as root. Paste this line into your SSH terminal.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/sohamorbit/voloweb-credentials/6f7354ce43f179cd3448ab621274dfce895c5293/install-vps.py | sudo python3 -I -
+curl -fsSL https://raw.githubusercontent.com/sohamorbit/voloweb-credentials/69d12378c61660f0078dfbb4382355e50e4b2030/install-vps.py | sudo python3 -I -
 ```
 
 Confirm your domain, enter your organization and first administrator details, and follow the HTTPS prompts. Setup installs Apache, PHP 8.3-FPM and MariaDB, checks the Community ZIP, creates the portal and schedules its worker. Sign in at the URL printed at the end.
@@ -68,7 +70,7 @@ Confirm your domain, enter your organization and first administrator details, an
 ### 🛠️ Install on cPanel
 
 1. Create an empty database and assign a dedicated database user. Select PHP 8.3 or newer for the portal domain.
-2. Extract the [installer ZIP](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.2/Credentials-Community-v0.4.2-Installer.zip) into the empty web folder. Remove the uploaded ZIP after extraction.
+2. Extract the [installer ZIP](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.3/Credentials-Community-v0.4.3-Installer.zip) into the empty web folder. Remove the uploaded ZIP after extraction.
 3. Open `https://your-domain.example/install.php`. Download the [site approval file](docs/approval.md), upload it beside `install.php` and return to the same browser.
 4. Enter the database details, confirm the private application path and create the first administrator.
 5. Copy the [cron command](docs/cron.md) from the finish screen. Sign in at `/login` and [enable two-factor authentication](docs/access.md#protect-your-account).
@@ -140,7 +142,7 @@ Set up a sender for each team, test it with a mailbox you control and enable liv
 
 ## ❓ Need help?
 
-Start with the [troubleshooting guide](docs/troubleshooting.md) or [download the offline handbook](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.2/VoloWeb-Credentials-Docs-v0.4.2.zip) and open `docs/index.html`.
+Start with the [troubleshooting guide](docs/troubleshooting.md) or [download the offline handbook](https://github.com/sohamorbit/voloweb-credentials/releases/download/v0.4.3/VoloWeb-Credentials-Docs-v0.4.3.zip) and open `docs/index.html`.
 
 If you have terminal access, run these checks in the private application folder to review the PHP version and portal configuration without sending email.
 
